@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 結構設計 Q4】鋼構梁腹連接板偏心剪力與拉力接合：螺栓剪力、承壓、塊狀撕裂檢核與 DCR｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師結構設計第四題完整詳解：精算 3-M20 F10T 偏心剪力＋拉力之螺栓剪力 DCR=0.829、螺栓孔承壓 DCR=0.659、L型垂直塊狀撕裂 DCR=0.497（並對照最新規範統一式 0.494）與 U 型水平塊狀撕裂 DCR=0.083，全數符合要求。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 結構設計（包括鋼筋混凝土設計與鋼結構設計） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜鋼結構極限設計法</span><span class="tag tag-code">規範｜偏心螺栓群</span><span class="tag tag-code">規範｜塊狀撕裂統一式</span><span class="tag tag-policy">時事｜鋼構接頭韌性檢核</span><span class="tag tag-policy">時事｜考題附錄公式查核陷阱</span></div>
+      <h1>【115 結構設計 Q4】鋼構梁腹連接板偏心剪力與拉力接合：螺栓剪力、承壓、塊狀撕裂檢核與 DCR</h1>
+      <div class="article-meta">
+        科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★★☆（細節多＋附錄公式新舊對照） ｜ 規範校訂日：2026-12-22
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>四、如圖之梁腹部以連接板接合於柱，連接板與柱採銲接接合，梁尺寸為 $\text{H}300 \times 150$，連接板尺寸為高 $200\text{ mm}$、水平寬 $80\text{ mm}$ 及厚度 $9\text{ mm}$，連接板鋼材標稱降伏應力 $F_y = 3.5\text{ tf/cm}^2$ 與 $F_u = 5.0\text{ tf/cm}^2$，承壓型接合螺栓為 3 顆 M20 F10T（標稱剪應力強度 $4.0\text{ tf/cm}^2$），標準孔徑取為 $21.5\text{ mm}$，單剪及螺紋在剪力面，螺栓群設計偏心距取 $40\text{ mm}$。接頭承受因數化垂直剪力 $V_u = 15\text{ tf}$ 及因數化水平拉力 $P_u = 3\text{ tf}$，$P_u$ 作用線通過螺栓群中心。依鋼結構極限設計法，檢核<strong>螺栓強度、螺栓孔承壓強度及連接板塊狀撕裂強度</strong>此三項是否符合要求？並計算其 <strong>DCR</strong>（Demand Capacity ratio = 因數化需求強度／設計強度比），塊狀撕裂分別檢核垂直剪力及水平拉力單獨作用，不考慮偏心彎矩。未要求之項目如梁柱母材、銲道、柱面連接板根部、疲勞則不需檢核亦不計分。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 540 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="115年結構設計Q4考題原圖：鋼構梁腹連接板3顆M20螺栓接合詳圖">
+  <rect x="0" y="0" width="540" height="235" fill="#ffffff"/>
+  <!-- Column flange on left -->
+  <rect x="65" y="18" width="90" height="198" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="78" y1="18" x2="78" y2="216" stroke="#64748b" stroke-width="1"/>
+  <line x1="142" y1="18" x2="142" y2="216" stroke="#64748b" stroke-width="1"/>
+  <!-- Beam H300x150 -->
+  <rect x="165" y="34" width="230" height="166" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="165" y1="45" x2="395" y2="45" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="165" y1="189" x2="395" y2="189" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- Shear Tab / Connection Plate (80 wide x 200 high -> scaled 56px wide x 140px high at x=155..211, y=47..187) -->
+  <rect x="155" y="47" width="56" height="140" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- 3 bolts at x=155+28=183, y=47+28=75, 117, 159 (scale 0.7 px/mm: 40->28, 60->42) -->
+  <circle cx="183" cy="75" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="176" y1="75" x2="190" y2="75" stroke="#0f172a" stroke-width="0.9"/><line x1="183" y1="68" x2="183" y2="82" stroke="#0f172a" stroke-width="0.9"/>
+  <circle cx="183" cy="117" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="176" y1="117" x2="190" y2="117" stroke="#0f172a" stroke-width="0.9"/><line x1="183" y1="110" x2="183" y2="124" stroke="#0f172a" stroke-width="0.9"/>
+  <circle cx="183" cy="159" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="176" y1="159" x2="190" y2="159" stroke="#0f172a" stroke-width="0.9"/><line x1="183" y1="152" x2="183" y2="166" stroke="#0f172a" stroke-width="0.9"/>
+
+  <!-- Top horizontal dims: 80 and 40 -->
+  <line x1="155" y1="20" x2="211" y2="20" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="155" y1="15" x2="155" y2="25" stroke="#0f172a" stroke-width="1"/>
+  <line x1="211" y1="15" x2="211" y2="25" stroke="#0f172a" stroke-width="1"/>
+  <text x="183" y="16" font-size="10" fill="#0f172a" text-anchor="middle">80</text>
+  <line x1="183" y1="31" x2="211" y2="31" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="183" y1="26" x2="183" y2="36" stroke="#0f172a" stroke-width="1"/>
+  <text x="197" y="29" font-size="9.5" fill="#0f172a" text-anchor="middle">40</text>
+
+  <!-- Vertical dims right of plate: 40 | 60 | 60 | 40 -->
+  <line x1="232" y1="47" x2="232" y2="187" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="226" y1="47" x2="238" y2="47" stroke="#0f172a" stroke-width="1"/>
+  <line x1="226" y1="75" x2="238" y2="75" stroke="#0f172a" stroke-width="1"/>
+  <line x1="226" y1="117" x2="238" y2="117" stroke="#0f172a" stroke-width="1"/>
+  <line x1="226" y1="159" x2="238" y2="159" stroke="#0f172a" stroke-width="1"/>
+  <line x1="226" y1="187" x2="238" y2="187" stroke="#0f172a" stroke-width="1"/>
+  <text x="242" y="64" font-size="9.8" fill="#0f172a">40</text>
+  <text x="242" y="99" font-size="9.8" fill="#0f172a">60</text>
+  <text x="242" y="141" font-size="9.8" fill="#0f172a">60</text>
+  <text x="242" y="176" font-size="9.8" fill="#0f172a">40</text>
+
+  <!-- Forces Pu and Vu -->
+  <line x1="408" y1="117" x2="472" y2="117" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="478,117 466,112 466,122" fill="#0f172a"/>
+  <text x="442" y="108" font-size="12" font-style="italic" font-weight="700" fill="#0f172a" text-anchor="middle">Pu = 3 tf</text>
+  <text x="318" y="170" font-size="11.5" font-weight="700" fill="#0f172a">H 300×150</text>
+  <text x="355" y="216" font-size="10.5" fill="#475569">unit: mm</text>
+</svg>
+<p class="exam-figure-caption">圖 1（115 年考題原圖重繪）：鋼構梁腹連接板 3 顆 M20 螺栓接合尺寸圖（單位：mm）</p>
+</div>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【原題附錄參考公式】（考卷特別註明：「參考資料如下，需自行確認正確性。」）</p>
+<ul>
+  <li>考慮孔變形承壓強度：$\phi R_n = 0.75 \min(1.2 L_c t F_u,\; 2.4 d t F_u)$</li>
+  <li>塊狀撕裂強度：
+    $$\phi R_n = 0.75 \min(0.6 F_y A_{gv} + F_u A_{nt},\; 0.6 F_u A_{nv} + F_u A_{nt})\;;\quad F_u A_{nt} \ge 0.6 F_u A_{nv}$$
+    $$\phi R_n = 0.75 \min(0.6 F_u A_{nv} + F_y A_{gt},\; 0.6 F_u A_{nv} + F_u A_{nt})\;;\quad 0.6 F_u A_{nv} \ge F_u A_{nt}$$
+  </li>
+  <li>計算構材之拉力及剪力淨斷面積時，栓孔之寬度取標稱孔徑加上 $1.5\text{ mm}$（即 $21.5 + 1.5 = 23.0\text{ mm}$）。</li>
+</ul>
+<p class="exam-formula-note">★ 出題慣例提醒：考卷附錄的塊狀撕裂採台灣舊版兩段分流式，而在現行最新《鋼結構極限設計法規範》（對接 AISC 360）已簡化為單一統一式！下文詳解將同時給出考題式與現行新規範式對照。</p>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這題看似繁複，其實只要條理分明拆成 <strong>3 大檢核項（螺栓剪力、螺栓孔承壓、L型與U型塊狀撕裂）</strong> 並逐一列出 DCR 總表就能穩取高分：</p>
+<ol><li><strong>螺栓群受力（彈性向量法）</strong>：垂直剪力 $V_u = 15\text{ tf}$ 偏心 $e = 4.0\text{ cm}$ 產生偏心彎矩 $M_u = 60\text{ tf-cm}$，與水平拉力 $P_u = 3\text{ tf}$ 疊加後，最不利邊緣螺栓受 $r_h = 6.0\text{ tf}$、$r_v = 5.0\text{ tf}$，合力 $R_u = \sqrt{61} = 7.810\text{ tf}$！</li><li><strong>承壓檢核關鍵</strong>：邊緣螺栓淨距 $L_c = 4.0 - 2.15/2 = 2.925\text{ cm}$，因 $1.2 L_c = 3.51 &lt; 2.4 d = 4.80\text{ cm}$，由邊緣撕裂承壓控制！</li><li><strong>塊狀撕裂看清兩個方向</strong>：垂直剪力 $V_u$ 造成 <strong>L 型塊狀撕裂</strong>（1 垂直剪力面＋1 水平拉力面）；水平拉力 $P_u$ 造成 <strong>U 型三面塊狀撕裂</strong>（上下 2 水平剪力面＋中間 1 垂直拉力面）！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

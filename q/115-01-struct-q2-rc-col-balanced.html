@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 結構設計 Q2】高強鋼筋 SD490 RC 柱斷面平衡應變狀態 Pb、Mb 與偏心距 eb｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師結構設計第二題完整詳解：採 SD490（fy=4900）高強鋼筋導致受壓鋼筋未降伏（fs1=4326）且中排鋼筋微幅受拉！精算得 Pb=268.01 tf、Mb=68.34 tf-m、eb=25.50 cm。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 結構設計（包括鋼筋混凝土設計與鋼結構設計） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜土木401-112</span><span class="tag tag-code">規範｜SD490高強鋼筋</span><span class="tag tag-code">規範｜平衡應變狀態</span><span class="tag tag-policy">時事｜高強鋼筋拉力控制門檻改版</span><span class="tag tag-policy">時事｜柱軸力彎矩互制圖</span></div>
+      <h1>【115 結構設計 Q2】高強鋼筋 SD490 RC 柱斷面平衡應變狀態 Pb、Mb 與偏心距 eb</h1>
+      <div class="article-meta">
+        科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★★☆（高強鋼筋雙重隱藏陷阱） ｜ 規範校訂日：2026-12-22
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、如圖之 RC 柱斷面，斷面尺寸為 $50 \times 50\text{ cm}$，共配置有 8-D25 縱向鋼筋（降伏強度 $f_y = 4900\text{ kgf/cm}^2$），混凝土抗壓強度 $f'_c = 350\text{ kgf/cm}^2$，求繞 $x$ 軸彎曲於平衡應變狀態下斷面之標稱軸力強度 $P_b$、標稱彎矩強度 $M_b$ 及所對應之偏心距 $e_b$。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="115年結構設計Q2考題原圖：50x50cm RC柱8-D25配筋斷面圖">
+  <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
+  <!-- Square column 50x50 -> 150x150 px at x=125..275, y=45..195 (scale 3 px/cm) -->
+  <rect x="125" y="45" width="150" height="150" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Top width dim 50 -->
+  <line x1="125" y1="30" x2="275" y2="30" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="125" y1="24" x2="125" y2="36" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="275" y1="24" x2="275" y2="36" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="200" y="25" font-size="11" fill="#0f172a" text-anchor="middle">50</text>
+
+  <!-- 8-D25 bars:
+       top y = 45 + 7*3 = 66 (3 bars at x=146, 200, 254)
+       mid y = 45 + 25*3 = 120 (2 bars at x=146, 254)
+       bot y = 45 + 43*3 = 174 (3 bars at x=146, 200, 254) -->
+  <circle cx="146" cy="66" r="4.2" fill="#0f172a"/>
+  <circle cx="200" cy="66" r="4.2" fill="#0f172a"/>
+  <circle cx="254" cy="66" r="4.2" fill="#0f172a"/>
+  <circle cx="146" cy="120" r="4.2" fill="#0f172a"/>
+  <circle cx="254" cy="120" r="4.2" fill="#0f172a"/>
+  <circle cx="146" cy="174" r="4.2" fill="#0f172a"/>
+  <circle cx="200" cy="174" r="4.2" fill="#0f172a"/>
+  <circle cx="254" cy="174" r="4.2" fill="#0f172a"/>
+
+  <!-- Center axes x, y -->
+  <line x1="200" y1="120" x2="236" y2="120" stroke="#0f172a" stroke-width="1.4"/>
+  <polygon points="240,120 233,117 233,123" fill="#0f172a"/>
+  <text x="242" y="124" font-size="11.5" font-style="italic" font-weight="700" fill="#0f172a">x</text>
+  <line x1="200" y1="120" x2="200" y2="86" stroke="#0f172a" stroke-width="1.4"/>
+  <polygon points="200,82 197,89 203,89" fill="#0f172a"/>
+  <text x="193" y="92" font-size="11.5" font-style="italic" font-weight="700" fill="#0f172a">y</text>
+
+  <!-- Right vertical dims: 7 | 18 | 18 | 7 -->
+  <line x1="295" y1="45" x2="295" y2="195" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="286" y1="45" x2="303" y2="45" stroke="#0f172a" stroke-width="1"/>
+  <line x1="286" y1="66" x2="303" y2="66" stroke="#0f172a" stroke-width="1"/>
+  <line x1="286" y1="120" x2="303" y2="120" stroke="#0f172a" stroke-width="1"/>
+  <line x1="286" y1="174" x2="303" y2="174" stroke="#0f172a" stroke-width="1"/>
+  <line x1="286" y1="195" x2="303" y2="195" stroke="#0f172a" stroke-width="1"/>
+  <text x="307" y="59" font-size="10.5" fill="#0f172a">7</text>
+  <text x="307" y="97" font-size="10.5" fill="#0f172a">18</text>
+  <text x="307" y="151" font-size="10.5" fill="#0f172a">18</text>
+  <text x="307" y="188" font-size="10.5" fill="#0f172a">7 (cm)</text>
+</svg>
+<p class="exam-figure-caption">圖 1（115 年考題原圖重繪）：50×50 cm RC 柱斷面與 8-D25 縱向鋼筋配置圖</p>
+</div>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【原題附錄材料參數】</p>
+<ul>
+  <li>D25 鋼筋單根面積 $A_b = 5.07\text{ cm}^2$；鋼筋彈性模數 $E_s = 2.04 \times 10^6\text{ kgf/cm}^2$。</li>
+  <li>縱向鋼筋降伏強度 $f_y = 4900\text{ kgf/cm}^2$（SD490 高強度鋼筋）；混凝土抗壓強度 $f'_c = 350\text{ kgf/cm}^2$。</li>
+</ul>
+<p class="exam-formula-note">★ 出題慣例提醒：本題刻意採用 $f_y = 4900\text{ kgf/cm}^2$ 與 $f'_c = 350\text{ kgf/cm}^2$，直接檢驗考生是否會記得把 $\beta_1$ 調降為 $0.80$、並且<strong>逐層檢核鋼筋是否降伏（不可直接假設受壓筋已降伏！）</strong>。</p>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這題看似基本柱斷面計算，實際上暗藏<strong>兩大高強鋼筋殺手陷阱</strong>，9 成背公式硬套的考生都會中招：</p>
+<ol><li><strong>陷阱一（上排受壓鋼筋並未降伏！）</strong>：因為 $f_y = 4900\text{ kgf/cm}^2$，降伏應變拉高至 $\epsilon_y = 0.002402$，使平衡中性軸 $c_b = 23.88\text{ cm}$ 往受壓側上移，造成上排鋼筋壓應變僅 $\epsilon_{s1} = 0.002121 &lt; \epsilon_y$——<strong>不可代 $f_y = 4900$，必須用 $f_{s1} = E_s \epsilon_{s1} = 4326.05\text{ kgf/cm}^2$</strong>！</li><li><strong>陷阱二（中排 2-D25 位於中性軸下方，屬微幅受拉！）</strong>：中排深度 $d_2 = 25\text{ cm} &gt; c_b = 23.88\text{ cm}$，故中排鋼筋為受拉而非受壓（拉力 $T_2 = 2.91\text{ tf}$，且因通過斷面形心 $x$ 軸，對彎矩 $M_b$ 貢獻為零，但會影響 $P_b$ 與 $e_b$！）。</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 工程測量 Q2】水準儀視準軸偏差（i 角誤差）對高程差之影響與木樁法檢核嚴重程度｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師工程測量第二題完整詳解：推導視準軸偏差 i 角造成之高程差系統誤差 e_Δh = (Db - Df)·i，完整詳述標準「木樁法（Two-Peg Test）」兩站檢校步驟、i 角計算公式與工程容許限差（10''～20''）。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 工程測量（包括平面測量與施工測量） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">工程測量</span><span class="tag tag-code">規範｜水準測量</span><span class="tag tag-code">規範｜視準軸誤差i角</span><span class="tag tag-code">規範｜木樁法Two-Peg Test</span><span class="tag tag-policy">時事｜精密水準檢校規範</span><span class="tag tag-policy">時事｜沉陷監測系統誤差消去</span></div>
+      <h1>【115 工程測量 Q2】水準儀視準軸偏差（i 角誤差）對高程差之影響與木樁法檢核嚴重程度</h1>
+      <div class="article-meta">
+        科目：工程測量（包括平面測量與施工測量） ｜ 難度：★★☆☆☆（經典必拿滿分基本題） ｜ 規範校訂日：2026-12-23
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、請說明水準儀視準軸偏差對高程差觀測所造成之影響，並解釋如何得知某一水準儀視準軸偏差之嚴重程度？（25 分）</p>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【本題配分拆解與核心考點】</p>
+<ul>
+  <li><strong>第一小問（約 10～12 分）</strong>：定義視準軸偏差（$i$ 角誤差），推導單站與多站累積高程差誤差公式 $e_{\Delta h} = \sum(D_b - D_f)\cdot i$，並說明「前後視等距消去法」與「不等距累積危害」。</li>
+  <li><strong>第二小問（約 13～15 分）</strong>：完整圖解<strong>木樁法（Two-Peg Test）</strong>檢核步驟、推導 $i$ 角定量計算式，並給出實務判定是否嚴重（須校正）之量化容許門檻！</li>
+</ul>
+<p class="exam-formula-note">★ 高分秘訣：除了算出 $i$ 角（秒），務必補充「<strong>實務判斷嚴重程度之標準門檻</strong>（如一等／精密水準儀 $\le 10''\sim 15''$、一般工程水準儀 $\le 20''$）」與「外業前後視等距防制對策」。</p>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這題是工程測量最經典的「儀器誤差機理 ＋ 外業檢校實作」題型，邏輯極其清楚：</p>
+<ol><li><strong>誤差定義與數學公式</strong>：水準儀最核心的幾何條件是「<strong>視準軸必須平行於水準管軸（或自動安平補償器之水平面）</strong>」。若兩者不平行，產生微傾角 $i$（稱為視準軸誤差或 $i$ 角誤差），則在視距 $D$ 處的水準尺讀數誤差為 $D \cdot \tan i \approx D \cdot i$，導致單站高程差誤差 <strong>$e_{\Delta h} = (D_b - D_f)\cdot i$</strong>！</li><li><strong>誤差性質（關鍵判斷）</strong>：視準軸偏差屬於<strong>系統誤差（Systematic Error）</strong>——前後視等距（$D_b = D_f$）時可完全自動抵消；但若前後視不等距（例如斜坡或跨河觀測），誤差會隨視距差累積，直接造成高程系統性歪斜。</li><li><strong>定量檢測嚴重程度（木樁法 Two-Peg Test）</strong>：透過「第 1 站設於兩木樁 $A, B$ 正中央（消去 $i$ 角，求得真高程差 $\Delta h_{\text{true}}$）」＋「第 2 站移至距 $A$ 樁極近處（刻意製造最大視距差放大 $i$ 角）」兩站差值即可精確算出 $i$ 角秒數，與規範限差比對即可判定嚴重程度！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

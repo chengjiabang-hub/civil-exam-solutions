@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 結構設計 Q3】合成鋼梁（H300×150×6.5×9＋樓版剪力釘）正彎矩與負彎矩設計撓曲強度 φbMn｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師結構設計第三題完整詳解：檢核混凝土版壓力 C=95.2 tf 控制（非剪力釘 100 tf 控制）、PNA 落於上翼板內（yp=0.604 cm），精算得正彎矩 φbMn+=28.10 tf-m、負彎矩 φbMn-=16.45 tf-m。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 結構設計（包括鋼筋混凝土設計與鋼結構設計） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜鋼結構極限設計法</span><span class="tag tag-code">規範｜合成梁塑性應力分布</span><span class="tag tag-code">規範｜剪力釘ΣQn</span><span class="tag tag-policy">時事｜鋼構樓版複合系統</span><span class="tag tag-policy">時事｜輕量化高層建築</span></div>
+      <h1>【115 結構設計 Q3】合成鋼梁（H300×150×6.5×9＋樓版剪力釘）正彎矩與負彎矩設計撓曲強度 φbMn</h1>
+      <div class="article-meta">
+        科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★☆☆（必拿基本核心題） ｜ 規範校訂日：2026-12-22
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如圖所示之鋼梁與樓版共同作用撓曲構材，梁尺寸為組合型鋼 $\text{H}300 \times 150 \times 6.5 \times 9$（結實斷面），鋼梁具有足夠側向支撐，不發生側向扭轉挫屈（$L_b &lt; L_p$），混凝土版有效寬度內之混凝土版面積 $A_c = 400\text{ cm}^2$，混凝土版等值壓力合力至梁頂距離為 $8\text{ cm}$，忽略樓版縱向鋼筋之效應，樓版剪力釘標稱強度總和為 $\sum Q_n = 100\text{ tf}$。以鋼結構極限設計法採依合成斷面之塑性應力分布，計算斷面之正彎矩與負彎矩設計撓曲強度 $\phi_b M_n$。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="115年結構設計Q3考題原圖：合成鋼梁與混凝土樓版斷面圖">
+  <rect x="0" y="0" width="460" height="195" fill="#ffffff"/>
+  <!-- Concrete slab -->
+  <rect x="105" y="20" width="210" height="34" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Dots for concrete texture -->
+  <circle cx="122" cy="30" r="1.2" fill="#64748b"/><circle cx="155" cy="42" r="1.2" fill="#64748b"/>
+  <circle cx="195" cy="31" r="1.2" fill="#64748b"/><circle cx="240" cy="40" r="1.2" fill="#64748b"/>
+  <circle cx="285" cy="33" r="1.2" fill="#64748b"/><circle cx="215" cy="44" r="1.2" fill="#64748b"/>
+  <!-- Resultant line inside slab (8 cm above top of steel) -->
+  <line x1="105" y1="35" x2="345" y2="35" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Dimension 8 cm from resultant (y=35) to top of steel (y=64) -->
+  <line x1="336" y1="35" x2="336" y2="64" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="330" y1="35" x2="342" y2="35" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="330" y1="64" x2="342" y2="64" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="346" y="53" font-size="10.5" fill="#0f172a">8 cm（合力至梁頂）</text>
+
+  <!-- Gap/deck gap or direct contact shown as thin line, Steel H300x150x6.5x9 -->
+  <!-- Top flange: y=64..70, width=90 (x=165..255) -->
+  <rect x="165" y="64" width="90" height="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+  <!-- Web: x=207..213, y=70..172 -->
+  <rect x="207" y="70" width="6" height="102" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+  <!-- Bottom flange: y=172..178, width=90 -->
+  <rect x="165" y="172" width="90" height="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="230" y="124" font-size="11.5" font-weight="700" fill="#0f172a">H300×150×6.5×9</text>
+</svg>
+<p class="exam-figure-caption">圖 1（115 年考題原圖重繪）：合成鋼梁與混凝土樓版斷面示意圖</p>
+</div>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【原題附錄材料參數與參考公式】</p>
+<ul>
+  <li>混凝土抗壓強度 $f'_c = 280\text{ kgf/cm}^2$；梁鋼材標稱降伏應力 $F_y = 3.5\text{ tf/cm}^2$，極限應力 $F_u = 5.0\text{ tf/cm}^2$。</li>
+  <li>混凝土版之等值壓力：$C = \min\left(\sum Q_n,\; 0.85 f'_c A_c,\; A_{sw} F_{yw} + 2 A_{sf} F_{yf}\right)$；強度折減係數 $\phi_b = 0.9$。</li>
+</ul>
+<p class="exam-formula-note">★ 出題慣例提醒：本題考卷已直接附上等值壓力 $C$ 的三項比較式與 $\phi_b = 0.9$，解題關鍵在於<strong>準確算出組合型鋼面積（無圓角）、正確找出塑性中性軸 PNA 落於上翼板內</strong>，以及<strong>看清負彎矩忽略樓版鋼筋</strong>！</p>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這題是 115 年結構設計最該穩穩拿滿 25 分的送分主力題，只要抓準三個核心判斷就零失誤：</p>
+<ol><li><strong>看準「組合型鋼」尺寸</strong>：$\text{H}300 \times 150 \times 6.5 \times 9$（焊接組合無圓角）腹板淨高 $h_w = 30 - 2(0.9) = 28.2\text{ cm}$，總面積 $A_s = 45.33\text{ cm}^2$。</li><li><strong>比大小定 $C$ 與 PNA 位置</strong>：$0.85 f'_c A_c = 95.2\text{ tf} &lt; \sum Q_n = 100\text{ tf} &lt; P_y = 158.66\text{ tf}$，故為<strong>完全合成作用（混凝土版壓碎控制）</strong>，且鋼梁受壓合力 $C_s = 31.73\text{ tf} &lt;$ 上翼板降伏力 $47.25\text{ tf}$ → <strong>PNA 落於上翼板內部（$y_p = 0.604\text{ cm}$）</strong>！</li><li><strong>負彎矩區化繁為簡</strong>：題目已言明「忽略樓版縱向鋼筋之效應」，且混凝土受拉開裂不計，因此負彎矩設計強度直接等於結實鋼梁本身之塑性設計彎矩 $\phi_b Z_x F_y$！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

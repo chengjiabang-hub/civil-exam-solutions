@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 大地工程學 Q2】土壤加水拌勻與模具分層夯實之三相圖參數精算（Gs、w、e、S、γd）｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師大地工程學第二題完整詳解：追蹤土壤由初始狀態（2.16 kgw, w=8%）→ 加水 40 gw 拌勻（w=10%）→ 夯實入 1L 模具（扣除剩餘濕土 220 gw，模內濕土 1980 gw）三階段質量與體積守恆，精確求得 (a) Gs = 2.7、(b) w = 10%、(c) e = 0.50、(d) S = 54%、(e) γd = 1.80 gw/cm³（17.66 kN/m³）。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 大地工程學（包括土壤力學、基礎工程與工程地質） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">大地工程學</span><span class="tag tag-code">規範｜土壤力學</span><span class="tag tag-code">規範｜土壤三相圖</span><span class="tag tag-code">規範｜夯實試驗</span><span class="tag tag-code">規範｜孔隙比與飽和度</span><span class="tag tag-code">規範｜乾單位重</span><span class="tag tag-policy">時事｜土方壓實品管規範</span><span class="tag tag-policy">時事｜Proctor夯實檢驗與零空氣孔隙線ZAV</span></div>
+      <h1>【115 大地工程學 Q2】土壤加水拌勻與模具分層夯實之三相圖參數精算（Gs、w、e、S、γd）</h1>
+      <div class="article-meta">
+        科目：大地工程學（包括土壤力學、基礎工程與工程地質） ｜ 難度：★★☆☆☆（數字設計極為整齊，避開多餘條件干擾即可拿滿 25 分！） ｜ 規範校訂日：2026-12-23
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、某一土壤初始體積 $1.2\text{ L}$，重量 $2.16\text{ kgw}$，含水量 $8\%$，比重 $2.7$，$LL = 42\%$，$PI = 18\%$。添加 $40\text{ gw}$ 的水，混合均勻後，倒入容量 $1\text{ L}$ 的模具中進行分層夯實（compaction）。夯實後，模具內裝滿土壤，仍剩餘濕土 $220\text{ gw}$。請計算夯實後，模具內土壤之 (a) 比重、(b) 含水量、(c) 孔隙比、(d) 飽和度 及 (e) 乾單位重。（25 分）</p>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【本題已知條件整理與「干擾資訊」識別】</p>
+<ul>
+  <li><strong>三階段已知條件</strong>：初始 $W_0 = 2.16\text{ kgw} = 2160\text{ gw}$、$w_0 = 8\%$、$G_s = 2.7$；添加水量 $\Delta W_w = 40\text{ gw}$ 拌勻；夯實模具體積 $V_m = 1\text{ L} = 1000\text{ cm}^3$；剩餘濕土重 $W_{\text{left}} = 220\text{ gw}$。</li>
+  <li><strong>題目刻意安插之干擾條件</strong>：初始體積 $V_0 = 1.2\text{ L}$、液性限度 $LL = 42\%$ 與塑性指數 $PI = 18\%$（僅說明此土為 USCS 之低塑性黏土 <strong>CL</strong>，$PL = 24\%$），<strong>均不影響本題 (a)～(e) 任何一項數值計算！</strong></li>
+</ul>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這是一題數字設計得美妙絕倫的「<strong>土壤三相圖質量守恆追蹤題</strong>」！全部 5 小題都是整齊漂亮的數字，只要分三階段（初始 $\to$ 加水拌勻 $\to$ 裝滿 1L 模具）畫出三相圖，完全不會錯：</p>
+<ol><li><strong>初始乾土與水重</strong>：$W_{s0} = \dfrac{2160}{1 + 0.08} = \mathbf{2000\text{ gw}}$，$W_{w0} = \mathbf{160\text{ gw}}$！</li><li><strong>加水 $40\text{ gw}$ 拌勻後</strong>：總水重變為 $160 + 40 = \mathbf{200\text{ gw}}$，總濕土重 $2200\text{ gw}$，含水量精準變成 $w = \dfrac{200}{2000} = \mathbf{10\%}$！</li><li><strong>倒入 $1000\text{ cm}^3$ 模具夯實</strong>：剩餘濕土 $220\text{ gw}$，故模具內濕土重為 $2200 - 220 = \mathbf{1980\text{ gw}}$；因均勻混合，模內含水量仍是 <strong>$10\%$</strong>，立得模內乾土重 $W_{s,m} = \dfrac{1980}{1.10} = \mathbf{1800\text{ gw}}$、水重 $W_{w,m} = \mathbf{180\text{ gw}}$！後續 5 個答案全部秒出！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

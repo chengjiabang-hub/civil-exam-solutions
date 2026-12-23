@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【115 結構分析 Q1】T 型斷面懸臂梁偏心斜向力作用之翼板上緣主應力分析｜115年土木工程技師｜新規範×時事高分詳解</title>
+  <meta name="description" content="115 年土木技師結構分析第一題完整詳解：精確計算 T 型斷面形心 c_top = 7.25 cm 與慣性矩 Iz = 6012.5 cm⁴，納入自由端水平分力 Px 偏心距產生的附加彎矩 M_Px = 1.025 kN-m，並嚴謹證明上緣中點剪應力為零，得主應力 σ1 = 27.99 MPa（拉力）、σ2 = 0 MPa。">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">115土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">解鎖完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 結構分析（包括材料力學與結構學） / 115 年趨勢精選
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">115 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜材料力學</span><span class="tag tag-code">規範｜組合應力與偏心彎矩</span><span class="tag tag-code">規範｜T型斷面慣性矩</span><span class="tag tag-code">規範｜主應力與莫耳圓</span><span class="tag tag-policy">時事｜結構斷面應力檢核</span><span class="tag tag-policy">時事｜鋼構與預力T梁設計實務</span></div>
+      <h1>【115 結構分析 Q1】T 型斷面懸臂梁偏心斜向力作用之翼板上緣主應力分析</h1>
+      <div class="article-meta">
+        科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★☆☆（細心避開偏心彎矩陷阱即滿分） ｜ 規範校訂日：2026-12-23
+      </div>
+      <div class="article-author-bar">
+        <span>審訂作者：<strong>鄭佳邦博士（台北科技大學土木防災研究所）</strong></span>
+        <a class="orcid-badge" href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">iD ORCID 0000-0001-9295-0713</a>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、如圖一所示之均勻 T 型斷面懸臂梁，於自由端的翼板上緣中間點受一傾斜外力 $20\text{ kN}$；T 型斷面為 $b_f = h_w = 20\text{ cm}$ 和 $t_f = t_w = 3\text{ cm}$。試求距固定端 $1\text{ m}$ 處斷面翼板上緣中間點的主應力（principal stresses）。（25 分）</p>
+<div class="exam-figure">
+<p class="exam-fig-caption">【原題附圖還原】圖一：均勻 T 型斷面懸臂梁受力與自由端斷面外力作用點示意圖</p>
+<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="115年結構分析第一題原題附圖：T型斷面懸臂梁與自由端斷面">
+  <rect x="0" y="0" width="660" height="220" fill="#ffffff"/>
+  <!-- Left: Cantilever side view -->
+  <!-- Fixed wall hatching -->
+  <line x1="65" y1="45" x2="65" y2="145" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="53" y1="53" x2="65" y2="45" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="65" x2="65" y2="57" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="77" x2="65" y2="69" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="89" x2="65" y2="81" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="101" x2="65" y2="93" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="113" x2="65" y2="105" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="125" x2="65" y2="117" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="53" y1="137" x2="65" y2="129" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- T-beam elevation (flange top + web bottom) -->
+  <rect x="65" y="72" width="245" height="9" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="65" y="81" width="245" height="36" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- 20 kN inclined force at top-right corner (310, 72) down-right at 45 deg -->
+  <line x1="310" y1="72" x2="368" y2="72" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="310" y1="72" x2="352" y2="114" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="354,116 343,111 349,105" fill="#0f172a"/>
+  <path d="M 336 72 A 26 26 0 0 1 328 90" fill="none" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="342" y="90" font-size="10.5" fill="#0f172a">45°</text>
+  <text x="357" y="128" font-size="11.5" font-weight="700" fill="#0f172a">20 kN</text>
+  <!-- Dimension 2.5m -->
+  <line x1="65" y1="152" x2="65" y2="176" stroke="#0f172a" stroke-width="1"/>
+  <line x1="310" y1="126" x2="310" y2="176" stroke="#0f172a" stroke-width="1"/>
+  <line x1="65" y1="166" x2="310" y2="166" stroke="#0f172a" stroke-width="1.1"/>
+  <polygon points="65,166 72,163 72,169" fill="#0f172a"/>
+  <polygon points="310,166 303,163 303,169" fill="#0f172a"/>
+  <rect x="165" y="157" width="44" height="16" fill="#ffffff"/>
+  <text x="187" y="170" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">2.5 m</text>
+
+  <!-- Right: T-section cross section -->
+  <!-- Flange width 110 (x=455..565), thickness 16 (y=52..68) -->
+  <!-- Web width 18 (x=501..519), height 108 (y=68..176) -->
+  <polygon points="455,52 565,52 565,68 519,68 519,176 501,176 501,68 455,68" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- x mark at top edge midpoint (510, 52) -->
+  <line x1="505" y1="47" x2="515" y2="57" stroke="#be123c" stroke-width="2"/>
+  <line x1="515" y1="47" x2="505" y2="57" stroke="#be123c" stroke-width="2"/>
+  <!-- bf/2 dimensions -->
+  <line x1="455" y1="30" x2="455" y2="48" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="510" y1="30" x2="510" y2="45" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="565" y1="30" x2="565" y2="48" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="455" y1="37" x2="565" y2="37" stroke="#0f172a" stroke-width="1"/>
+  <text x="482" y="31" font-size="10.5" fill="#0f172a" text-anchor="middle">bf / 2</text>
+  <text x="538" y="31" font-size="10.5" fill="#0f172a" text-anchor="middle">bf / 2</text>
+  <!-- tf dimension -->
+  <line x1="572" y1="52" x2="594" y2="52" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="572" y1="68" x2="594" y2="68" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="585" y1="52" x2="585" y2="68" stroke="#0f172a" stroke-width="1"/>
+  <text x="598" y="64" font-size="10.5" fill="#0f172a">tf</text>
+  <!-- hw dimension (from underside of flange to bottom of web) -->
+  <line x1="526" y1="68" x2="554" y2="68" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="526" y1="176" x2="554" y2="176" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="544" y1="68" x2="544" y2="176" stroke="#0f172a" stroke-width="1"/>
+  <polygon points="544,68 541,75 547,75" fill="#0f172a"/>
+  <polygon points="544,176 541,169 547,169" fill="#0f172a"/>
+  <text x="556" y="126" font-size="10.5" fill="#0f172a">hw</text>
+  <!-- tw dimension -->
+  <line x1="501" y1="181" x2="501" y2="195" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="519" y1="181" x2="519" y2="195" stroke="#0f172a" stroke-width="0.9"/>
+  <line x1="501" y1="189" x2="519" y2="189" stroke="#0f172a" stroke-width="1"/>
+  <text x="510" y="203" font-size="10.5" fill="#0f172a" text-anchor="middle">tw</text>
+  <text x="510" y="216" font-size="10" fill="#334155" text-anchor="middle">（自由端斷面，×：外力作用點）</text>
+</svg>
+</div>
+<div class="exam-formula-box">
+<p class="exam-formula-title">【本題審題要點與隱藏陷阱】</p>
+<ul>
+  <li><strong>斷面幾何判讀</strong>：依原圖標示，$h_w = 20\text{ cm}$ 為<strong>翼板下緣至腹板底緣之淨腹板高</strong>，故全斷面總深度 $H = t_f + h_w = 3 + 20 = 23\text{ cm}$！</li>
+  <li><strong>偏心水平力陷阱（最關鍵！）</strong>：$20\text{ kN}$ 斜向力作用於「<strong>翼板上緣中間點</strong>」，其水平拉力分力 $P_x$ 並非通過形心，而是位於形心上方 $e = c_{\text{top}}$ 處，將額外貢獻一筆<strong>同向使上緣受拉之彎矩 $M_{Px} = P_x \cdot c_{\text{top}}$</strong>！</li>
+  <li><strong>無扭轉、無剪應力之嚴謹證明</strong>：外力與檢核點皆位於 T 型斷面垂直對稱軸（剪力中心軸），故 $T = 0$；且檢核點位於<strong>上緣自由表面中點</strong>，故 $Q = 0 \Rightarrow \tau_{xy} = 0$，且對稱軸處 $\tau_{xz} = 0$，屬純單軸受拉應力狀態！</li>
+</ul>
+</div>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路（免費試閱）</h3>
+<p>這題看似標準的材料力學「組合應力 ＋ 主應力」計算題，其實藏著 <strong>三個檢驗基本功的精密設計</strong>：</p>
+<ol><li><strong>幾何形心與慣性矩</strong>：翼板面積 $A_f = 20 \times 3 = 60\text{ cm}^2$、腹板面積 $A_w = 3 \times 20 = 60\text{ cm}^2$，兩者面積竟然<strong>完全相等</strong>！因此形心距頂緣直接就是兩部分形心的平均值：$c_{\text{top}} = (1.5 + 13.0)/2 = \mathbf{7.25\text{ cm}}$，$I_z = \mathbf{6012.50\text{ cm}^4}$。</li><li><strong>斷面內力切面分析（距固定端 $1\text{ m}$ ＝ 距自由端 $1.5\text{ m}$）</strong>：將自由端外力 $20\text{ kN}$（向右下方 $45^\circ$）拆為水平向右拉力 $P_x = 10\sqrt{2}\text{ kN}$ 與垂直向下力 $P_y = 10\sqrt{2}\text{ kN}$。對斷面形心取力矩時，<strong>$P_y$（力臂 $150\text{ cm}$）與 $P_x$（偏心力臂 $c_{\text{top}} = 7.25\text{ cm}$）皆使翼板上緣受拉</strong>！</li><li><strong>上緣中點應力狀態與主應力</strong>：由於翼板上緣中點位於自由表面且在垂直對稱軸上，$\tau_{xy} = \tau_{xz} = 0$，故該點呈單軸張應力狀態，主應力直接為 $\sigma_1 = \sigma_x = \mathbf{27.99\text{ MPa}}$（拉力）、$\sigma_2 = \mathbf{0\text{ MPa}}$！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖完整高分詳解 ＋ 新規範對照 ＋ 時事加分擬答</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、高解析工程圖表與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/your-brand-handle" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    115年土木工程技師｜新規範×時事高分詳解 ・ 作者：鄭佳邦博士（台北科技大學土木防災研究所）（<a href="https://orcid.org/0000-0001-9295-0713" target="_blank" rel="noopener">ORCID: 0000-0001-9295-0713</a>）<br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>
