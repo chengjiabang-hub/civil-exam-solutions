@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【114 工程測量 Q2】GNSS 橢球高與大地起伏計算正高 H、標準差 σH、協方差 Cov(H,N) 與相關係數 ρHN｜114年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="114 年土木技師工程測量第二題完整詳解：依 H = h - N 與協方差傳播定律，求得正高 H = 80.45 ± 0.08 m，並以雅可比矩陣嚴謹推導正高與大地起伏之協方差 Cov(H,N) = -0.0049 m² 及高度負相關係數 ρ = -0.92。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 114 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 114 年 土木技師 / 工程測量（包括平面測量與施工測量）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">114 年 土木技師</span><span class="tag tag-subject">工程測量</span><span class="tag tag-code">規範｜誤差傳播定律</span><span class="tag tag-code">規範｜協方差傳播律</span><span class="tag tag-code">規範｜GNSS高程轉換H=h-N</span><span class="tag tag-policy">時事｜內政部TWGEOID混合大地起伏模型</span><span class="tag tag-policy">時事｜高精度衛星高程測量</span></div>
+      <h1>【114 工程測量 Q2】GNSS 橢球高與大地起伏計算正高 H、標準差 σH、協方差 Cov(H,N) 與相關係數 ρHN</h1>
+      <div class="article-meta">
+        考別：114 年 土木技師 ｜ 科目：工程測量（包括平面測量與施工測量） ｜ 難度：★★☆☆☆（誤差傳播必拿滿分題） ｜ 規範校訂日：2026-12-25
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、地面 P 點以衛星定位測量技術所測得之橢球高為 $100.50\text{ m} \pm 0.03\text{ m}$，而 P 點處之大地起伏為 $20.05\text{ m} \pm 0.07\text{ m}$。假設可忽略垂線偏差，且橢球高觀測量與大地起伏不相關，則由此：<br>(一) 計算 P 點正高最或是值以及最或是值標準差。（10 分，答案有效位數至 m（公尺）以下第二位）<br>(二) 計算 P 點正高與大地起伏之協方差（covariance）及相關係數（correlation coefficient）。（15 分，協方差有效位數至 $\text{m}^2$ 以下第四位；相關係數有效位數至小數點後第二位）</p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>核心高程轉換關係（忽略微小垂線偏差）</strong>：</li></ol>
+<div class="math-block">$$H = h - N$$</div>
+<p>其中 $H$ 為正高（Orthometric Height，以大地水準面為基準）、$h$ 為 GNSS 橢球高（Ellipsoidal Height）、$N$ 為大地起伏（Geoid Undulation）。</p>
+<ol start="2"><li><strong>第 (二) 小題關鍵洞察（為何原本不相關，算完卻高度負相關？）</strong>：</li></ol>
+<ul><li>雖然觀測量 $h$ 與 $N$ 彼此不相關（$\sigma_{hN} = 0$），但因導出量 $H = h - N$ 直接包含了 $-N$，故 $H$ 與 $N$ 透過<strong>共同變數 $N$</strong> 產生強烈負相關：$\text{Cov}(H, N) = -\sigma_N^2 = -0.0049\text{ m}^2$！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《114年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

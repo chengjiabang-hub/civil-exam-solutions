@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【114 營建管理 Q4】實獲值法（EVM）PV/EV/AC 定義、1–12 月 PV 累積曲線、SPI/CPI 診斷與 8 月契約變更基準重設｜114年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="114 年土木技師營建管理第四題完整詳解：精確定義 PV、EV、AC，編製 1–12 月 PV 累積表（原總預算 BAC=92,900 千元）並繪製 S 曲線；計算 7 月底 PV=67,700、EV=67,250、AC=69,150 千元，得 SPI=0.99（略微落後）、CPI=0.97（成本超支）；最後定量分析 8 月作業 C/D 數量變更（總成本暴增 +36,000 千元至 128,900 千元，增幅 38.75%）與 8 月起 PV 曲線基準重設（不溯及既往修改 1–7 月歷史基準）。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 114 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 114 年 土木技師 / 營建管理
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">114 年 土木技師</span><span class="tag tag-subject">營建管理</span><span class="tag tag-code">規範｜實獲值法EVM</span><span class="tag tag-code">規範｜進度與成本績效指標SPI/CPI</span><span class="tag tag-code">規範｜契約變更與績效基準重設Re-baselining</span><span class="tag tag-policy">時事｜公共工程進度成本整合管控</span><span class="tag tag-policy">時事｜政府採購契約數量變更管理</span></div>
+      <h1>【114 營建管理 Q4】實獲值法（EVM）PV/EV/AC 定義、1–12 月 PV 累積曲線、SPI/CPI 診斷與 8 月契約變更基準重設</h1>
+      <div class="article-meta">
+        考別：114 年 土木技師 ｜ 科目：營建管理 ｜ 難度：★★★☆☆（營建管理必考計算大題） ｜ 規範校訂日：2026-12-25
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>四、某專案包含五個作業（A、B、C、D、E），其合約單價、合約數量及截至 7 月底的完成情況如下表。請說明「實獲值法（Earned Value Method）」中 PV（Planned Value）、EV（Earned Value）以及 AC（Actual Cost）之定義？進而根據表中專案資料，以各作業合約數量平均分配至各月進度為原則，繪製專案自 1 月至 12 月之整體 PV 累積進度曲線？並請計算截至 7 月底之 SPI（Schedule Performance Index）與 CPI（Cost Performance Index），據以評估專案目前之進度與成本執行情形。<br>此外，若本專案於 8 月份發生數量變更，使作業 C 之合約數量由 $240\text{ M}$ 調整為 $400\text{ M}$，作業 D 之合約數量由 $1{,}200$ 公噸調整為 $2{,}000$ 公噸，請說明此變更對專案合約總成本之影響，以及 PV 累積進度曲線應如何調整以反映此變更。（計算至小數點後 2 位）（25 分）</p>
+<div class="exam-formula-box">
+  <div class="exam-formula-title">考卷附表：五項作業合約單價、數量、截至 7 月底實績與 2025 年排程甘特表</div>
+<table><thead><tr><th>作業名稱</th><th>合約單價（千元）</th><th>合約數量</th><th>截至 7 月底已完成總數量</th><th>截至 7 月底累積實際花費（千元）</th><th>2025 年排程月份（灰底區間）</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>$30$</td><td>$450\text{ M}$</td><td>$450$</td><td>$15{,}300$</td><td><strong>1月–2月</strong>（共 2 個月）</td></tr><tr><td><strong>B</strong></td><td>$20$</td><td>$1{,}000\text{ M}^2$</td><td>$1{,}000$</td><td>$20{,}000$</td><td><strong>3月–5月</strong>（共 3 個月）</td></tr><tr><td><strong>C</strong></td><td>$150$</td><td>$240\text{ M}$</td><td>$200$</td><td>$29{,}600$</td><td><strong>5月–8月</strong>（共 4 個月）</td></tr><tr><td><strong>D</strong></td><td>$15$</td><td>$1{,}200$ 公噸</td><td>$250$</td><td>$4{,}250$</td><td><strong>6月–10月</strong>（共 5 個月）</td></tr><tr><td><strong>E</strong></td><td>$9$</td><td>$600\text{ M}^3$</td><td>$0$</td><td>$0$</td><td><strong>9月–12月</strong>（共 4 個月）</td></tr></tbody></table>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>五段式精準對應題目每一個小問（絕不漏答！）</strong>：</li></ol>
+<ul><li>第一段：<strong>PV、EV、AC 定義</strong>（附舊制 BCWS、BCWP、ACWP 對應名詞更顯專業）。</li><li>第二段：<strong>原合約預算（BAC = 92,900 千元）與 1–12 月每月／累積 PV 表及 S 曲線繪製</strong>。</li><li>第三段：<strong>截至 7 月底 SPI = 0.99、CPI = 0.97 計算與異常作業深度診斷</strong>（點出真正拖累進度的是 <strong>作業 D</strong>、造成成本超支的主因是 <strong>作業 A 與 D</strong>！）。</li><li>第四段：<strong>8 月契約變更總成本影響（暴增 +36,000 千元、增幅 +38.75% 至 128,900 千元）</strong>。</li><li>第五段：<strong>PV 累積進度曲線「基準重設（Re-baselining）」專業原則</strong>——<strong>1–7 月已發生之歷史基準維持不變，變更增加額自 8 月起分攤調整，且須評估是否因作業 C 暴增 67% 而核予合理展延工期！</strong></li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《114年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

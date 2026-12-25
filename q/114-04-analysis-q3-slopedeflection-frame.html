@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【114 結構分析 Q3】傾角變位法解含垂直側移剛架（B 點內部鉸接、節點彎矩 ±2P 與剪力／彎矩圖）｜114年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="114 年土木技師結構分析第三題完整詳解：點破本題最大陷阱——B 點無外部支承導致 B、C 同步產生「垂直側移 Δ = 32P/(3EI)」！以傾角變位法（2×2 聯立）解出極致簡潔精確解：θC=0、MAB=-2P、MEB=+2P、MDC=+2P（其餘端彎矩皆為 0），並完整繪製全構架剪力圖與彎矩圖。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 114 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 114 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">114 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜傾角變位法Slope-Deflection</span><span class="tag tag-code">規範｜垂直側移自由度Δ</span><span class="tag tag-code">規範｜內部鉸接修正剛度</span><span class="tag tag-policy">時事｜靜不定剛架變位分析</span><span class="tag tag-policy">時事｜程式矩陣位移法反驗</span></div>
+      <h1>【114 結構分析 Q3】傾角變位法解含垂直側移剛架（B 點內部鉸接、節點彎矩 ±2P 與剪力／彎矩圖）</h1>
+      <div class="article-meta">
+        考別：114 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★★★（本年度結構分析大魔王題） ｜ 規範校訂日：2026-12-25
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如下圖所示之剛架，$B$ 點為鉸接，各桿件之 $EI$ 值為常數。剛架受圖示載重作用，請利用傾角變位法（Slope-Deflection Method）求桿件之節點彎矩，並繪製剪力圖及彎矩圖。（未依指定方法作答，整題以零分計。）（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="114年結構分析Q3考題原圖：B點鉸接之三固定端剛架">
+  <rect x="0" y="0" width="600" height="240" fill="#ffffff"/>
+  <!-- Coordinates: A(120,165), B(230,165), E(450,165), C(230,55), D(450,55) -> 4m = 110px -->
+  <!-- Fixed wall A -->
+  <rect x="106" y="145" width="14" height="40" fill="#e2e8f0"/>
+  <line x1="120" y1="145" x2="120" y2="185" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="90" y="170" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+  <!-- Fixed wall E -->
+  <rect x="450" y="145" width="14" height="40" fill="#e2e8f0"/>
+  <line x1="450" y1="145" x2="450" y2="185" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="472" y="170" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">E</text>
+  <!-- Fixed wall D -->
+  <rect x="450" y="35" width="14" height="40" fill="#e2e8f0"/>
+  <line x1="450" y1="35" x2="450" y2="75" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="472" y="60" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">D</text>
+
+  <!-- Frame members -->
+  <line x1="120" y1="165" x2="450" y2="165" stroke="#0f172a" stroke-width="5"/>
+  <line x1="230" y1="165" x2="230" y2="55" stroke="#0f172a" stroke-width="5"/>
+  <line x1="230" y1="55" x2="450" y2="55" stroke="#0f172a" stroke-width="5"/>
+  <!-- Internal hinge at B -->
+  <circle cx="230" cy="165" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="214" y="188" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+  <text x="210" y="58" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">C</text>
+
+  <!-- Loads P at midspan of CD (340,55) and BE (340,165) -->
+  <line x1="340" y1="16" x2="340" y2="48" stroke="#be123c" stroke-width="2.2"/>
+  <polygon points="340,52 335,42 345,42" fill="#be123c"/>
+  <text x="348" y="30" font-size="13" font-style="italic" font-weight="800" fill="#be123c">P</text>
+
+  <line x1="340" y1="126" x2="340" y2="158" stroke="#be123c" stroke-width="2.2"/>
+  <polygon points="340,162 335,152 345,152" fill="#be123c"/>
+  <text x="348" y="140" font-size="13" font-style="italic" font-weight="800" fill="#be123c">P</text>
+
+  <!-- Bottom horizontal dimensions 4m, 4m, 4m -->
+  <line x1="120" y1="210" x2="450" y2="210" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="120" y1="192" x2="120" y2="216" stroke="#64748b" stroke-width="1"/>
+  <line x1="230" y1="192" x2="230" y2="216" stroke="#64748b" stroke-width="1"/>
+  <line x1="340" y1="172" x2="340" y2="216" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="450" y1="192" x2="450" y2="216" stroke="#64748b" stroke-width="1"/>
+  <text x="175" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4 m</text>
+  <text x="285" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4 m</text>
+  <text x="395" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4 m</text>
+
+  <!-- Right vertical dimension 4m -->
+  <line x1="510" y1="55" x2="510" y2="165" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="496" y1="55" x2="518" y2="55" stroke="#64748b" stroke-width="1"/>
+  <line x1="496" y1="165" x2="518" y2="165" stroke="#64748b" stroke-width="1"/>
+  <text x="522" y="114" font-size="12" font-weight="600" fill="#0f172a">4 m</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：A、D、E 均為固定端、B 點為懸空內部鉸接之剛架</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>破解本題全場 90% 考生栽跟頭的「隱藏自由度」——垂直側移 $\Delta$！</strong>：</li></ol>
+<ul><li>仔細看圖：<strong>$B$ 點下方沒有任何支承</strong>！$A、D、E$ 皆為固定端，因此水平方向無法側移（$\Delta_x = 0$），但 $B$ 與 $C$ 兩點經由垂直柱 $BC$ 連結，在雙重垂直載重 $P$ 作用下會<strong>同步向下產生垂直位移 $\Delta_B = \Delta_C = \Delta$</strong>！</li><li>這使三根水平梁皆產生桿弦轉角：$\psi_{AB} = +\dfrac{\Delta}{4}$、$\psi_{BE} = -\dfrac{\Delta}{8}$、$\psi_{CD} = -\dfrac{\Delta}{8}$，而垂直柱 $\psi_{BC} = 0$！</li></ul>
+<ol start="2"><li><strong>簡化自由度至僅 2 個未知數（$\theta_C$ 與 $\Delta$）</strong>：</li></ol>
+<ul><li>因 $B$ 點為連結三桿之內部鉸接（$M_{BA} = M_{BE} = M_{BC} = 0$），三根接至 $B$ 點的桿件皆可直接採用「遠端鉸接修正傾角變位公式」，瞬間消去 $\theta_B$，只剩 <strong>$\theta_C$ 與 $\Delta$</strong> 兩個未知數，而且解出的答案竟然是極致漂亮的整數 <strong>$\pm 2P$</strong> 與 <strong>$0$</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《114年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>
