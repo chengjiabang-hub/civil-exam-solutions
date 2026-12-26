@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構設計 Q4】RC T 型梁最大容許拉力鋼筋量 As 與 φMn（401-100 vs 401-112 關鍵新舊制對照！）｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構設計第四題完整詳解（雙規範完整精算）：RC T 型梁（be=75、hf=10、bw=35、h=60、d=50.2、dt=53.1 cm，fc'=280、fy=4200 kgf/cm²）。依 111 年考卷指定之舊版 401-100（梁最小淨拉應變 εt=0.004），算得 a=19.34 cm &gt; hf（真 T 梁）、As,max = 61.03 cm²、Mn = 108.33 tf-m，但落入過渡區 φ=0.8167，故 φMn = 88.47 tf-m；若依現行最新《土木 401-112》（梁強制拉力控制 εt = εty+0.003 = 0.005059、φ=0.90），As,max 降為 55.99 cm²（省鋼筋 8.3%！），φMn 反而躍升至 91.38 tf-m（反增 3.3%！）——極具價值的「舊題新解」經典案例！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構設計（包括鋼筋混凝土設計與鋼結構設計）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜土木401-112</span><span class="tag tag-code">規範｜土木401-100</span><span class="tag tag-code">規範｜T型梁最大鋼筋量</span><span class="tag tag-code">規範｜拉力控制斷面</span><span class="tag tag-code">規範｜過渡區折減係數φ</span><span class="tag tag-policy">時事｜規範改版延性提升效益</span><span class="tag tag-policy">時事｜減碳省鋼筋結構最佳化</span></div>
+      <h1>【111 結構設計 Q4】RC T 型梁最大容許拉力鋼筋量 As 與 φMn（401-100 vs 401-112 關鍵新舊制對照！）</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★★☆（新舊規範結果反轉之神級必考題！） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>※本題之依據及作答規範：內政部營建署「混凝土結構設計規範」（110.3.2 令）；中國土木水利工程學會「混凝土工程設計規範與解說」（土木 401-100）。</p>
+<p>四、圖示為鋼筋混凝土 T 型梁的斷面，有效版寬 $75\text{ cm}$。梁承受正彎矩，配置雙層排列的拉力鋼筋，有效深度 $d = 50.2\text{ cm}$，最外層受拉鋼筋位置 $d_t = 53.1\text{ cm}$。混凝土抗壓強度 $f'_c = 280\text{ kgf/cm}^2$，拉力鋼筋降伏強度 $f_y = 4200\text{ kgf/cm}^2$。試計算此 T 型梁規範容許的最大量拉力鋼筋截面積 $A_s$，並以拉力鋼筋截面積 $A_s$ 計算設計彎矩強度 $\phi M_n$。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 580 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構設計Q4考題原圖與應變應力圖：T型梁斷面尺寸與雙層鋼筋位置">
+  <rect x="0" y="0" width="580" height="265" fill="#ffffff"/>
+  <!-- Left: Original T-beam section -->
+  <!-- Flange: x=75..245 (w=170 -> 75cm), y=45..73 (h=28 -> 10cm) -->
+  <!-- Web: x=120..200 (w=80 -> 35cm), y=73..213 (h=140 -> 50cm, total h=168 -> 60cm) -->
+  <polygon points="75,45 245,45 245,73 200,73 200,213 120,213 120,73 75,73" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Compression block shading (a = 19.34 cm -> 54px below y=45 => y=99) -->
+  <polygon points="75,45 245,45 245,73 200,73 200,99 120,99 120,73 75,73" fill="#dbeafe" fill-opacity="0.75" stroke="none"/>
+  <line x1="120" y1="99" x2="200" y2="99" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="128" y="93" font-size="10.5" font-weight="700" fill="#1d4ed8">a = 19.34 cm</text>
+  <!-- Double-layer tension rebars -->
+  <g fill="#0f172a">
+    <!-- Outer layer dt=53.1 -> y = 45 + 168*(53.1/60) = 193.7 -->
+    <circle cx="136" cy="194" r="4.5"/><circle cx="152" cy="194" r="4.5"/><circle cx="168" cy="194" r="4.5"/><circle cx="184" cy="194" r="4.5"/>
+    <!-- Inner layer d2=47.3 -> y = 45 + 168*(47.3/60) = 177.4 -->
+    <circle cx="136" cy="177" r="4.5"/><circle cx="152" cy="177" r="4.5"/><circle cx="168" cy="177" r="4.5"/><circle cx="184" cy="177" r="4.5"/>
+  </g>
+  <!-- Centroid line d=50.2 -> y=185.6 -->
+  <line x1="115" y1="185.5" x2="210" y2="185.5" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <!-- Dimensions -->
+  <line x1="75" y1="30" x2="245" y2="30" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="75" y1="24" x2="75" y2="36" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="245" y1="24" x2="245" y2="36" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="140" y="23" font-size="12" font-weight="700" fill="#0f172a">75 cm</text>
+  <!-- hf = 10 cm -->
+  <line x1="58" y1="45" x2="58" y2="73" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="52" y1="45" x2="64" y2="45" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="52" y1="73" x2="64" y2="73" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="16" y="63" font-size="11.5" font-weight="700" fill="#0f172a">10 cm</text>
+  <!-- h = 60 cm -->
+  <line x1="262" y1="45" x2="262" y2="213" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="256" y1="45" x2="268" y2="45" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="256" y1="213" x2="268" y2="213" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="270" y="133" font-size="11.5" font-weight="700" fill="#0f172a">60 cm</text>
+  <!-- bw = 35 cm -->
+  <line x1="120" y1="230" x2="200" y2="230" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="120" y1="224" x2="120" y2="236" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="200" y1="224" x2="200" y2="236" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="142" y="248" font-size="12" font-weight="700" fill="#0f172a">35 cm</text>
+  <!-- d and dt labels -->
+  <text x="212" y="183" font-size="10.5" font-weight="700" fill="#dc2626">d=50.2</text>
+  <text x="212" y="198" font-size="10.5" font-weight="700" fill="#0f172a">dt=53.1</text>
+
+  <!-- Right: Strain diagram comparing 401-100 vs 401-112 -->
+  <line x1="395" y1="45" x2="395" y2="213" stroke="#334155" stroke-width="1.5"/>
+  <!-- 401-100 line: top left eps_cu=0.003 (x=345, y=45) to bottom right eps_t=0.004 (x=462, y=194), c=22.76 -> y=108.7 -->
+  <line x1="345" y1="45" x2="462" y2="194" stroke="#dc2626" stroke-width="2"/>
+  <line x1="345" y1="45" x2="395" y2="45" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="395" y1="194" x2="480" y2="194" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <!-- 401-112 line: top left (345, 45) to bottom right eps_t=0.005059 (x=479, y=194), c=19.77 -> y=100.3 -->
+  <line x1="345" y1="45" x2="479" y2="194" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="326" y="37" font-size="11" font-weight="700" fill="#0f172a">εcu=0.003</text>
+  <text x="404" y="114" font-size="10.5" font-weight="700" fill="#dc2626">c=22.76 (401-100)</text>
+  <text x="404" y="96" font-size="10.5" font-weight="700" fill="#0284c7">c=19.77 (401-112)</text>
+  <text x="415" y="213" font-size="11" font-weight="700" fill="#dc2626">εt=0.004 (φ=0.817)</text>
+  <text x="415" y="230" font-size="11" font-weight="700" fill="#0284c7">εt=0.00506 (φ=0.90)</text>
+  <text x="355" y="252" font-size="11" fill="#475569">▲ 舊制 401-100 與現行 401-112 應變圖對照</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原（左）與 401-100（紅實線）vs 現行 401-112（藍虛線）極限應變圖對照（右）</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>本題是「舊版 401-100 vs 現行 401-112」最具代表性的規範改版分水嶺！</strong></li></ol>
+<ul><li><strong>111 年考卷明定依據《土木 401-100》</strong>：非預力撓曲構材最外層受拉鋼筋淨拉應變下限為 <strong>$\varepsilon_{t,\min} = 0.004$</strong>（允許落入過渡區 $\phi &lt; 0.90$）！依此算得 $c = 22.757\text{ cm}$、$a = 19.344\text{ cm} &gt; h_f = 10\text{ cm}$（屬真 T 型梁），最大鋼筋量 <strong>$A_{s,\max} = 61.03\text{ cm}^2$</strong>、$M_n = 108.33\text{ tf-m}$，但折減係數降至 <strong>$\phi = 0.8167$</strong>，設計彎矩強度為 <strong>$\phi M_n = 88.47\text{ tf-m}$</strong>。</li><li><strong>若依 2026 現行最新《土木 401-112》重解（必看！）</strong>：401-110／112 已正式<strong>廢除梁允許落入過渡區之規定</strong>，強制要求非預力梁必須為拉力控制斷面（$\varepsilon_t \ge \varepsilon_{ty} + 0.003 = 0.005059$，$\phi = 0.90$）！算得 <strong>$A_{s,\max} = 55.99\text{ cm}^2$</strong>（省下 $5.04\text{ cm}^2$ 鋼筋），<strong>$\phi M_n = 91.38\text{ tf-m}$</strong> 反而比舊制更高！</li></ul>
+<ol start="2"><li><strong>雙層鋼筋 $d$ 與 $d_t$ 切勿混用</strong>：</li></ol>
+<ul><li>算中性軸 $c$ 與應變 $\varepsilon_t$ 一定要用<strong>最外層鋼筋深度 $d_t = 53.1\text{ cm}$</strong>！</li><li>算內力臂與彎矩 $M_n$ 則要用<strong>全部拉力鋼筋形心有效深度 $d = 50.2\text{ cm}$</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

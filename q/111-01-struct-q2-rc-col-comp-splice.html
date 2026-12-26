@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構設計 Q2】RC 柱不同號數縱向受壓鋼筋（D29 與 D25）搭接長度設計與 401-112 係數對照｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構設計第二題完整詳解：RC 柱縱向受壓鋼筋 D29（db=2.87 cm）與 D25（db=2.54 cm）異徑搭接（fy=4200、fc'=280 kgf/cm²）。破解考題「誤選大號數 D29 搭接長度 85.58 cm」與「誤代入受拉公式 ld」雙重陷阱！依土木 401-100 §5.17.1 及現行 401-112 §25.5.5.4，不同尺寸受壓鋼筋搭接長度應取「較大鋼筋 D29 之受壓伸展長度 ldc = 54.03 cm」與「較小鋼筋 D25 之受壓搭接長度 lsc = 75.74 cm」二者之較大值，故最終答案為 75.74 cm（實務取 76 cm）。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構設計（包括鋼筋混凝土設計與鋼結構設計）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜土木401-112</span><span class="tag tag-code">規範｜受壓鋼筋搭接</span><span class="tag tag-code">規範｜不同號數鋼筋搭接</span><span class="tag tag-code">規範｜受壓伸展長度ldc</span><span class="tag tag-code">規範｜土木401-100對照</span><span class="tag tag-policy">時事｜建築耐震柱鋼筋續接品管</span><span class="tag tag-policy">時事｜縮減柱筋經濟配置</span></div>
+      <h1>【111 結構設計 Q2】RC 柱不同號數縱向受壓鋼筋（D29 與 D25）搭接長度設計與 401-112 係數對照</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★☆☆☆（高頻規範條文陷阱題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>※本題之依據及作答規範：內政部營建署「混凝土結構設計規範」（110.3.2 令）；中國土木水利工程學會「混凝土工程設計規範與解說」（土木 401-100）。</p>
+<p>二、有一鋼筋混凝土柱，縱向受壓鋼筋的配置有一處為 $\text{D29}$ 與 $\text{D25}$ 的搭接。$\text{D25}$ 鋼筋直徑 $d_b = 2.54\text{ cm}$，$\text{D29}$ 鋼筋直徑 $d_b = 2.87\text{ cm}$，鋼筋降伏強度 $f_y = 4200\text{ kgf/cm}^2$。混凝土抗壓強度 $f'_c = 280\text{ kgf/cm}^2$。不考慮修正因數，請計算該搭接處搭接長度為何？（25 分）</p>
+<p><strong>考卷提供之參考公式</strong>（請自行選擇適合的公式，並檢查其正確性，若有問題應自行修正）：</p>
+<ul><li>$\ell_d = \dfrac{0.19 f_y \psi_t \psi_e \lambda}{\sqrt{f'_c}} d_b$</li><li>$\ell_{dc} = \dfrac{0.075 f_y}{\sqrt{f'_c}} d_b$</li><li>$\ell_{dc} = 0.0043 f_y d_b$</li><li>鋼筋 $f_y \le 4200\text{ kgf/cm}^2$ 者：受壓搭接長度為 $0.0071\,d_b f_y$，且不得小於 $30\text{ cm}$</li></ul>
+<div class="exam-figure">
+<svg viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構設計Q2柱不同號數受壓鋼筋D29與D25搭接示意圖">
+  <rect x="0" y="0" width="540" height="190" fill="#ffffff"/>
+  <!-- Column outline -->
+  <rect x="40" y="28" width="215" height="145" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="44" y="20" font-size="11.5" font-weight="700" fill="#475569">RC 柱縱向受壓鋼筋續接區</text>
+  <!-- Lower bar D29 (thicker) -->
+  <rect x="112" y="66" width="14" height="104" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="64" y="150" font-size="12" font-weight="700" fill="#1e3a8a">D29</text>
+  <text x="54" y="164" font-size="10.5" fill="#1e3a8a">(db=2.87)</text>
+  <!-- Upper bar D25 (thinner, lapped on right side) -->
+  <rect x="128" y="34" width="11" height="102" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="148" y="50" font-size="12" font-weight="700" fill="#0284c7">D25 (db=2.54)</text>
+  <!-- Lap zone bracket -->
+  <line x1="168" y1="62" x2="188" y2="62" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="168" y1="134" x2="188" y2="134" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="178" y1="62" x2="178" y2="134" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="194" y="94" font-size="12.5" font-weight="700" fill="#dc2626">搭接長度</text>
+  <text x="194" y="112" font-size="12.5" font-weight="700" fill="#dc2626">lsc = 75.74 cm</text>
+  <!-- Comparison box on right -->
+  <rect x="295" y="28" width="225" height="136" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="310" y="52" font-size="12.5" font-weight="700" fill="#0f172a">異徑受壓搭接控制準則</text>
+  <text x="310" y="76" font-size="11.5" fill="#1e293b">1. 較大筋 D29 受壓伸展 ldc：</text>
+  <text x="322" y="94" font-size="11.5" font-weight="700" fill="#334155">54.03 cm（≥ 51.83, 20 cm）</text>
+  <text x="310" y="118" font-size="11.5" fill="#1e293b">2. 較小筋 D25 受壓搭接 lsc：</text>
+  <text x="322" y="136" font-size="11.5" font-weight="700" fill="#dc2626">75.74 cm（≥ 30 cm）← 控制！</text>
+  <text x="310" y="155" font-size="11" fill="#0369a1">取 max(54.03, 75.74) = 75.74 cm</text>
+</svg>
+<div class="exam-figure-caption">▲ RC 柱異徑受壓主筋（D29 與 D25）搭接長度控制條件示意圖</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>公式陷阱排雷</strong>：題幹所列第一條 $\ell_d = \dfrac{0.19 f_y \psi_t \psi_e \lambda}{\sqrt{f'_c}} d_b$ 係「<strong>受拉</strong>鋼筋伸展長度」（且依 401-100／401-112，$\lambda$ 應置於<strong>分母</strong>），屬於干擾項，本題為<strong>受壓</strong>搭接，切勿誤用！</li><li><strong>異徑受壓搭接之核心規範條文</strong>（《土木 401-100》第 5.17.1 節；現行《土木 401-112》第 25.5.5.4 節完全沿用）：</li></ol>
+<ul><li>不同直徑之受壓竹節鋼筋搭接時，其搭接長度不得小於下列兩者之較大值：</li></ul>
+<ol><li><strong>較大號數鋼筋（D29）之受壓伸展長度 $\ell_{dc,\text{D29}}$</strong>；</li><li><strong>較小號數鋼筋（D25）之受壓搭接長度 $\ell_{sc,\text{D25}}$</strong>。</li><li><strong>快速答案</strong>：$\ell_{dc,\text{D29}} = 54.03\text{ cm}$，$\ell_{sc,\text{D25}} = \mathbf{75.74\text{ cm}}$，兩者取大值即得最終搭接長度為 <strong>$75.74\text{ cm}$</strong>（工程圖說可進位取 $76\text{ cm}$）。</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

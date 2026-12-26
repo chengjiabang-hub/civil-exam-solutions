@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構設計 Q1】熱軋 H600 鋼梁極限設計法（LRFD）最少側向支撐數量與間距反推｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構設計第一題完整詳解：熱軋 H600×200×11×17 簡支鋼梁（跨距 8.8 m、wu = 8 tf/m、Fy = 3.5 tf/cm²、Cb = 1.0），採極限設計法（LRFD）計算 Mu = 77.44 tf-m、需求 Mn = 86.04 tf-m，落於非彈性側向扭轉挫屈區（Mr = 70.56 &lt; 86.04 &lt; Mp = 101.50 tf-m）；取熱軋殘留應力 Fr = 0.70 tf/cm² 算得 Lp = 177.46 cm、Lr = 483.75 cm，反推最大容許無支撐長度 Lb,max = 330.46 cm，故兩端支承間至少須增設 2 處等距側向支撐（分 3 段），支撐間距 Lb = 2.933 m（293.33 cm），反驗 φMn = 80.82 ≥ 77.44 tf-m 合格。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構設計（包括鋼筋混凝土設計與鋼結構設計）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜鋼結構極限設計法(LRFD)</span><span class="tag tag-code">規範｜非彈性側向扭轉挫屈(LTB)</span><span class="tag tag-code">規範｜殘留應力Fr</span><span class="tag tag-code">規範｜側向支撐間距Lb</span><span class="tag tag-code">規範｜AISC 360-22對照</span><span class="tag tag-policy">時事｜大跨距鋼構建築防挫屈設計</span><span class="tag tag-policy">時事｜建築耐震側向支撐配置</span></div>
+      <h1>【111 結構設計 Q1】熱軋 H600 鋼梁極限設計法（LRFD）最少側向支撐數量與間距反推</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★☆☆（經典鋼結構 LRFD 反推題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、有一簡支 H 型鋼梁，跨距為 $8.8\text{ m}$，全跨承受因數化載重 $w_u = 8\text{ tf/m}$，型鋼斷面強軸承受彎矩。鋼梁為熱軋 H 型鋼 $\text{H}600 \times 200 \times 11 \times 17$，為塑性設計斷面，鋼材降伏應力 $F_y = 3.5\text{ tf/cm}^2$。簡支梁兩端支承點皆有側向支撐。鋼梁為了承載此因數化載重，需於兩端支承點間增加側向支撐。假設增加的側向支撐為等間距，且其數量最少；並且 $C_b$ 值保守的取 $1.0$。請依據極限設計法，計算需於兩端支承點間增加多少數量的側向支撐？側向支撐間距為何？（25 分）</p>
+<p><strong>參考資料：</strong><br>$\text{H}600 \times 200 \times 11 \times 17$：$A = 132\text{ cm}^2$，$I_x = 75{,}600\text{ cm}^4$，$I_y = 2{,}270\text{ cm}^4$，$r_x = 24\text{ cm}$，$r_y = 4.15\text{ cm}$，$r_T = 5.02\text{ cm}$，$S_x = 2{,}520\text{ cm}^3$，$S_y = 227\text{ cm}^3$，$Z_x = 2{,}900\text{ cm}^3$，$Z_y = 358\text{ cm}^3$，$X_1 = 130\text{ tf/cm}^2$，$X_2 = 3.46\text{ (cm}^2/\text{tf)}^2$。</p>
+<p><strong>考卷提供之參考公式</strong>（請自行選擇適合的公式，並檢查其正確性，若有問題應自行修正）：</p>
+<ul><li>$L_p = \dfrac{80 r_y}{\sqrt{F_{yf}}}$</li><li>$L_r = \dfrac{r_y X_1}{F_L}\sqrt{1 + \sqrt{1 + X_2 F_L^2}}$</li><li>$X_1 = \dfrac{\pi}{S_x}\sqrt{\dfrac{EGJA}{2}}$，$X_2 = 4\dfrac{C_w}{I_y}\left[\dfrac{S_x}{GJ}\right]^2$</li><li>$M_n = C_b\left\{M_p - (M_p - M_r)\left[\dfrac{L_b - L_p}{L_r - L_p}\right]\right\} \le M_p$</li><li>$M_r = F_L S_x$，$F_L = (F_{yf} - F_r)$ 或 $F_{yw}$ 取小值</li><li>$M_n = M_{cr} \le M_p$，$M_{cr} = C_b\dfrac{\pi}{L_b}\sqrt{EI_y GJ + \left(\dfrac{\pi E}{L_b}\right)^2 I_y C_w} = \dfrac{C_b S_x X_1\sqrt{2}}{L_b / r_y}\sqrt{1 + \dfrac{X_1^2 X_2}{2(L_b / r_y)^2}}$</li></ul>
+<div class="exam-figure">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構設計Q1簡支H型鋼梁側向支撐配置示意圖">
+  <rect x="0" y="0" width="600" height="220" fill="#ffffff"/>
+  <!-- Beam elevation -->
+  <line x1="60" y1="100" x2="390" y2="100" stroke="#0f172a" stroke-width="4"/>
+  <!-- Uniform load wu -->
+  <line x1="60" y1="54" x2="390" y2="54" stroke="#dc2626" stroke-width="1.8"/>
+  <g stroke="#dc2626" stroke-width="1.4" fill="#dc2626">
+    <line x1="75" y1="54" x2="75" y2="92"/><polygon points="75,95 71,87 79,87"/>
+    <line x1="125" y1="54" x2="125" y2="92"/><polygon points="125,95 121,87 129,87"/>
+    <line x1="175" y1="54" x2="175" y2="92"/><polygon points="175,95 171,87 179,87"/>
+    <line x1="225" y1="54" x2="225" y2="92"/><polygon points="225,95 221,87 229,87"/>
+    <line x1="275" y1="54" x2="275" y2="92"/><polygon points="275,95 271,87 279,87"/>
+    <line x1="325" y1="54" x2="325" y2="92"/><polygon points="325,95 321,87 329,87"/>
+    <line x1="375" y1="54" x2="375" y2="92"/><polygon points="375,95 371,87 379,87"/>
+  </g>
+  <text x="172" y="42" font-size="13" font-weight="700" fill="#dc2626">wu = 8 tf/m（均佈載重）</text>
+  <!-- Supports -->
+  <polygon points="60,103 48,123 72,123" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="42" y1="123" x2="78" y2="123" stroke="#0f172a" stroke-width="1.8"/>
+  <polygon points="390,103 378,120 402,120" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="383" cy="124" r="3" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+  <circle cx="397" cy="124" r="3" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="372" y1="128" x2="408" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Intermediate lateral braces (X symbols at 1/3 and 2/3) -->
+  <g stroke="#0284c7" stroke-width="2">
+    <line x1="54" y1="94" x2="66" y2="106"/><line x1="66" y1="94" x2="54" y2="106"/>
+    <line x1="164" y1="94" x2="176" y2="106"/><line x1="176" y1="94" x2="164" y2="106"/>
+    <line x1="274" y1="94" x2="286" y2="106"/><line x1="286" y1="94" x2="274" y2="106"/>
+    <line x1="384" y1="94" x2="396" y2="106"/><line x1="396" y1="94" x2="384" y2="106"/>
+  </g>
+  <text x="148" y="138" font-size="11.5" font-weight="700" fill="#0284c7">增設支撐 1</text>
+  <text x="258" y="138" font-size="11.5" font-weight="700" fill="#0284c7">增設支撐 2</text>
+  <!-- Lb dimensions -->
+  <line x1="60" y1="156" x2="390" y2="156" stroke="#334155" stroke-width="1.2"/>
+  <line x1="60" y1="150" x2="60" y2="162" stroke="#334155" stroke-width="1.2"/>
+  <line x1="170" y1="150" x2="170" y2="162" stroke="#334155" stroke-width="1.2"/>
+  <line x1="280" y1="150" x2="280" y2="162" stroke="#334155" stroke-width="1.2"/>
+  <line x1="390" y1="150" x2="390" y2="162" stroke="#334155" stroke-width="1.2"/>
+  <text x="86" y="174" font-size="11.5" fill="#0f172a">Lb = 2.933 m</text>
+  <text x="196" y="174" font-size="11.5" fill="#0f172a">Lb = 2.933 m</text>
+  <text x="306" y="174" font-size="11.5" fill="#0f172a">Lb = 2.933 m</text>
+  <text x="172" y="198" font-size="12" font-weight="700" fill="#0f172a">總跨距 L = 8.8 m（等分 3 段）</text>
+  <!-- Right: H-section -->
+  <g transform="translate(465, 42)">
+    <rect x="0" y="0" width="84" height="10" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="37" y="10" width="10" height="110" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="0" y="120" width="84" height="10" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="-8" y="150" font-size="11.5" font-weight="700" fill="#0f172a">H600×200×11×17</text>
+    <text x="2" y="166" font-size="10.5" fill="#475569">熱軋型鋼 Fr=0.7 tf/cm²</text>
+  </g>
+</svg>
+<div class="exam-figure-caption">▲ 簡支熱軋 H600×200×11×17 鋼梁承受均佈載重與增設 2 處側向支撐配置示意圖</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>公式檢核</strong>：考卷所附公式全部符合我國《鋼構造建築物鋼結構設計技術規範（極限設計法 LRFD）》第 6.3 節規定，無須修改；惟須自行記得我國規範<strong>殘留應力 $F_r$</strong>：<strong>熱軋型鋼取 $F_r = 0.70\text{ tf/cm}^2$</strong>（銲接組合型鋼方取 $1.15\text{ tf/cm}^2$），以及撓曲強度折減係數 <strong>$\phi_b = 0.90$</strong>。</li><li><strong>斷面控制區段判別</strong>：</li></ol>
+<ul><li>最大設計彎矩 $M_u = \dfrac{w_u L^2}{8} = \mathbf{77.44\text{ tf-m}}$，反推需求標稱彎矩 $M_{n,\text{req}} = \dfrac{77.44}{0.90} = \mathbf{86.04\text{ tf-m}}$。</li><li>塑性彎矩 $M_p = 101.50\text{ tf-m}$，殘留降伏彎矩 $M_r = 70.56\text{ tf-m}$。因 <strong>$M_r &lt; M_{n,\text{req}} &lt; M_p$</strong>，本題受控於<strong>非彈性側向扭轉挫屈（Inelastic LTB）線性內插區</strong>！</li></ul>
+<ol start="3"><li><strong>快速結論</strong>：算得 $L_p = 177.46\text{ cm}$、$L_r = 483.75\text{ cm}$，反推最大容許無側向支撐長度 $L_{b,\max} = \mathbf{330.46\text{ cm}}$；故全跨 $880\text{ cm}$ 至少須分為 $\lceil 880 / 330.46 \rceil = \mathbf{3\text{ 段}}$，亦即兩端支承間至少須增加 <strong>$2\text{ 處}$</strong> 側向支撐，等間距為 <strong>$L_b = 2.933\text{ m}$（$293.33\text{ cm}$）</strong>。</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

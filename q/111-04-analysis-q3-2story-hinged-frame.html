@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構分析 Q3】對稱雙層內鉸剛架：傾角變位法求端點彎矩、總撓曲應變能與 b、c 點垂直位移｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構分析第三題（30 分）完整詳解：雙層左右對稱平面剛架（a、d、e、n 為鉸支承，c、m 為內鉸接，各跨及層高皆 5 m，四處載重各 12 kN，EI = 250,000 kN-m²，不計軸向變形）。利用左右對稱（內鉸 c、m 剪力與彎矩皆為零，bc 與 b'm 桿零彎矩）及上下對稱建立傾角變位法，精解得 ab 桿端點彎矩 Mab = 0、Mba = -60 kN-m（下緣受拉正彎矩 60 kN-m），b 點垂直位移 Δb = 3.00 mm（向下）、轉角 θb = 2×10⁻⁴ rad（順時針），c 點垂直位移 Δc = Δb + 5θb = 4.00 mm（向下），全結構總撓曲應變能 U = 0.072 kN-m（72 J），並以外力功 W = ½ΣPΔ = 0.072 kN-m 完美反驗！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜對稱結構半結構簡化</span><span class="tag tag-code">規範｜傾角變位法(Slope-Deflection)</span><span class="tag tag-code">規範｜撓曲應變能U</span><span class="tag tag-code">規範｜內鉸位移計算</span><span class="tag tag-code">規範｜結構學</span><span class="tag tag-policy">時事｜對稱結構高效分析與內力反驗</span><span class="tag tag-policy">時事｜外功等於應變能驗算法</span></div>
+      <h1>【111 結構分析 Q3】對稱雙層內鉸剛架：傾角變位法求端點彎矩、總撓曲應變能與 b、c 點垂直位移</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★★☆（極具巧思之雙重對稱剛架分析題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如下圖所示之平面剛架結構，$a$、$d$、$e$、$n$ 點為鉸支承，$c$ 點及 $m$ 點為鉸接，各桿件有相同之彈性模數 $E$ 與慣性矩 $I$，且 $EI = 250{,}000\text{ kN-m}^2$。不考慮各桿件的軸向變形，求 $ab$ 桿件的端點彎矩、此結構系統之撓曲應變能、$b$ 點及 $c$ 點垂直位移。（30 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 580 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構分析Q3考題原圖：對稱雙層內鉸平面剛架結構圖">
+  <rect x="0" y="0" width="580" height="245" fill="#ffffff"/>
+  <!-- Grid: a(70,75), b(175,75), c(280,75), bR(385,75), d(490,75) -->
+  <!-- Lower: e(70,155), b'(175,155), m(280,155), b'R(385,155), n(490,155) -->
+  <!-- Beams -->
+  <line x1="70" y1="75" x2="490" y2="75" stroke="#0f172a" stroke-width="2.6"/>
+  <line x1="70" y1="155" x2="490" y2="155" stroke="#0f172a" stroke-width="2.6"/>
+  <!-- Columns -->
+  <line x1="175" y1="75" x2="175" y2="155" stroke="#0f172a" stroke-width="2.6"/>
+  <line x1="385" y1="75" x2="385" y2="155" stroke="#0f172a" stroke-width="2.6"/>
+  <!-- Symmetry axis -->
+  <line x1="280" y1="22" x2="280" y2="205" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <!-- Internal hinges c and m -->
+  <circle cx="280" cy="75" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="280" cy="155" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <!-- Pin supports at a, d, e, n -->
+  <g fill="none" stroke="#0f172a" stroke-width="1.6">
+    <polygon points="70,78 60,92 80,92"/><line x1="54" y1="92" x2="86" y2="92"/>
+    <polygon points="490,78 480,92 500,92"/><line x1="474" y1="92" x2="506" y2="92"/>
+    <polygon points="70,158 60,172 80,172"/><line x1="54" y1="172" x2="86" y2="172"/>
+    <polygon points="490,158 480,172 500,172"/><line x1="474" y1="172" x2="506" y2="172"/>
+  </g>
+  <!-- Four 12 kN downward loads -->
+  <g stroke="#dc2626" stroke-width="2" fill="#dc2626">
+    <line x1="175" y1="35" x2="175" y2="69"/><polygon points="175,73 170,63 180,63"/>
+    <line x1="385" y1="35" x2="385" y2="69"/><polygon points="385,73 380,63 390,63"/>
+    <line x1="175" y1="158" x2="175" y2="192"/><polygon points="175,196 170,186 180,186"/>
+    <line x1="385" y1="158" x2="385" y2="192"/><polygon points="385,196 380,186 390,186"/>
+  </g>
+  <text x="157" y="29" font-size="12" font-weight="700" fill="#dc2626">12 kN</text>
+  <text x="367" y="29" font-size="12" font-weight="700" fill="#dc2626">12 kN</text>
+  <text x="184" y="191" font-size="12" font-weight="700" fill="#dc2626">12 kN</text>
+  <text x="394" y="191" font-size="12" font-weight="700" fill="#dc2626">12 kN</text>
+  <!-- Node labels -->
+  <text x="64" y="66" font-size="13" font-weight="700" fill="#0f172a">a</text>
+  <text x="183" y="67" font-size="13" font-weight="700" fill="#0f172a">b</text>
+  <text x="287" y="66" font-size="13" font-weight="700" fill="#0f172a">c</text>
+  <text x="486" y="66" font-size="13" font-weight="700" fill="#0f172a">d</text>
+  <text x="64" y="147" font-size="13" font-weight="700" fill="#0f172a">e</text>
+  <text x="155" y="147" font-size="12" font-weight="700" fill="#0284c7">b'</text>
+  <text x="287" y="147" font-size="13" font-weight="700" fill="#0f172a">m</text>
+  <text x="486" y="147" font-size="13" font-weight="700" fill="#0f172a">n</text>
+  <!-- Dimensions -->
+  <line x1="70" y1="215" x2="490" y2="215" stroke="#334155" stroke-width="1.2"/>
+  <line x1="70" y1="209" x2="70" y2="221" stroke="#334155" stroke-width="1.2"/>
+  <line x1="175" y1="209" x2="175" y2="221" stroke="#334155" stroke-width="1.2"/>
+  <line x1="280" y1="209" x2="280" y2="221" stroke="#334155" stroke-width="1.2"/>
+  <line x1="385" y1="209" x2="385" y2="221" stroke="#334155" stroke-width="1.2"/>
+  <line x1="490" y1="209" x2="490" y2="221" stroke="#334155" stroke-width="1.2"/>
+  <text x="112" y="232" font-size="11.5" fill="#0f172a">5 m</text>
+  <text x="217" y="232" font-size="11.5" fill="#0f172a">5 m</text>
+  <text x="322" y="232" font-size="11.5" fill="#0f172a">5 m</text>
+  <text x="427" y="232" font-size="11.5" fill="#0f172a">5 m</text>
+  <line x1="528" y1="75" x2="528" y2="155" stroke="#334155" stroke-width="1.2"/>
+  <line x1="522" y1="75" x2="534" y2="75" stroke="#334155" stroke-width="1.2"/>
+  <line x1="522" y1="155" x2="534" y2="155" stroke="#334155" stroke-width="1.2"/>
+  <text x="536" y="120" font-size="11.5" fill="#0f172a">5 m</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：對稱雙層內鉸平面剛架結構圖（設左柱下節點為 b'）</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>利用「雙重對稱＋忽略軸向變形」一舉將複雜結構化繁為簡！</strong></li></ol>
+<ul><li><strong>左右對稱</strong>：幾何與外載重對通過內鉸 $c, m$ 之垂直中心線完全對稱，故內鉸 $c$、$m$ 處<strong>彎矩 $M_c = M_m = 0$ 且垂直剪力 $V_c = V_m = 0$</strong>！因此水平桿件 $bc$ 與 $b'm$ 全長<strong>完全不受彎矩（為零彎矩直桿，僅隨節點 $b$ 剛體轉動！）</strong>。</li><li><strong>無側移與等沉陷</strong>：因 $a, e$ 為鉸支承且不計桿件軸向變形，故 $b$ 與 $b'$ 點<strong>水平位移均為零（無側移）</strong>，且因柱 $bb'$ 軸向剛性，上、下節點具有相同垂直向下位移 <strong>$\Delta_{by} = \Delta_{b'y} = \Delta_b$</strong>！</li></ul>
+<ol start="2"><li><strong>傾角變位法秒解</strong>：設左柱下端節點為 $b'$，對左半結構列寫 $b, b'$ 轉角平衡與垂直力平衡，得 $\theta_b = \theta_{b'} = \dfrac{\Delta_b}{3L}$、$M_{ab} = 0$、<strong>$M_{ba} = -60\text{ kN-m}$</strong>（即 $b$ 端正彎矩 $60\text{ kN-m}$）、<strong>$\Delta_b = 3.00\text{ mm}$</strong>、<strong>$\Delta_c = 4.00\text{ mm}$</strong>、全結構總撓曲應變能 <strong>$U = 0.072\text{ kN-m}$</strong>！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

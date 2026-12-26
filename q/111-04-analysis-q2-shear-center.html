@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構分析 Q2】薄壁開口斷面（不等邊角鋼與對稱槽鋼）剪力中心 S 位置 (ey, ez) 推導｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構分析第二題（20 分）完整詳解：針對兩組薄壁開口斷面求剪力中心 S 之座標 (ey, ez)：(a) 不等邊 L 型角鋼（高 h、寬 b、厚 t，y 軸沿垂直肢中心線、z 軸沿水平肢中心線），證明兩肢剪力流合力均通過中心線交點，故剪力中心位於角隅交點，ey = 0、ez = 0；(b) 對稱 C 型槽鋼（總高 h、翼寬 b、厚 t，z 軸為水平對稱軸），由對稱性得 ey = 0，再由翼板剪力流積分與扭矩平衡推得剪力中心距腹板中心線左側距離 ez = 3b² / (h + 6b)。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜薄壁斷面剪力流</span><span class="tag tag-code">規範｜剪力中心(Shear Center)</span><span class="tag tag-code">規範｜不等邊角鋼</span><span class="tag tag-code">規範｜對稱C型槽鋼</span><span class="tag tag-code">規範｜材料力學</span><span class="tag tag-policy">時事｜冷彎薄壁型鋼(CFS)抗扭設計</span><span class="tag tag-policy">時事｜鋼構檩條偏心防扭轉</span></div>
+      <h1>【111 結構分析 Q2】薄壁開口斷面（不等邊角鋼與對稱槽鋼）剪力中心 S 位置 (ey, ez) 推導</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★☆☆（材料力學必考經典公式推導題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、有二薄管壁梁之斷面如下圖(a)及(b)所示，試計算各梁斷面剪力中心 $S$ 之 $e_y$ 及 $e_z$ 值。（20 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構分析Q2考題原圖：不等邊L型角鋼與對稱C型槽鋼斷面剪力中心示意圖">
+  <rect x="0" y="0" width="560" height="250" fill="#ffffff"/>
+  <!-- Left: (a) Unequal L-angle -->
+  <text x="86" y="24" font-size="13" font-weight="700" fill="#0f172a">(a)</text>
+  <!-- L shape: vertical leg x=140..152, y=38..198; horizontal leg x=140..236, y=186..198 -->
+  <polygon points="140,38 152,38 152,186 236,186 236,198 140,198" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Centerlines y (vertical x=146) and z (horizontal y=192, pointing left) -->
+  <line x1="146" y1="22" x2="146" y2="215" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <line x1="56" y1="192" x2="248" y2="192" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="132" y="30" font-size="12" font-weight="700" fill="#0f172a">y</text>
+  <text x="58" y="207" font-size="12" font-weight="700" fill="#0f172a">z</text>
+  <!-- Point S (marked conceptually left & above corner) -->
+  <circle cx="94" cy="144" r="3.5" fill="#dc2626"/>
+  <text x="88" y="136" font-size="12" font-weight="700" fill="#dc2626">S</text>
+  <!-- ey and ez arrows -->
+  <line x1="78" y1="144" x2="78" y2="192" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="83" y="172" font-size="11.5" font-weight="700" fill="#dc2626">ey</text>
+  <line x1="94" y1="212" x2="146" y2="212" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="112" y="226" font-size="11.5" font-weight="700" fill="#dc2626">ez</text>
+  <!-- h, b, t dimensions -->
+  <line x1="122" y1="38" x2="122" y2="192" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="110" y="120" font-size="12" font-weight="700" fill="#0f172a">h</text>
+  <line x1="146" y1="212" x2="236" y2="212" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="186" y="226" font-size="12" font-weight="700" fill="#0f172a">b</text>
+  <text x="160" y="70" font-size="11.5" font-weight="700" fill="#0f172a">t</text>
+  <text x="242" y="196" font-size="11.5" font-weight="700" fill="#0f172a">t</text>
+
+  <!-- Right: (b) Symmetric C-channel -->
+  <text x="330" y="24" font-size="13" font-weight="700" fill="#0f172a">(b)</text>
+  <!-- C-channel: web x=376..388, y=38..198; top flange x=376..458, y=38..50; bot flange x=376..458, y=186..198 -->
+  <polygon points="376,38 458,38 458,50 388,50 388,186 458,186 458,198 376,198" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Symmetry axis z (horizontal at y=118) & centroidal y axis -->
+  <line x1="305" y1="118" x2="472" y2="118" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <line x1="406" y1="22" x2="406" y2="212" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="394" y="30" font-size="12" font-weight="700" fill="#0f172a">y</text>
+  <text x="308" y="133" font-size="12" font-weight="700" fill="#0f172a">z</text>
+  <!-- Web centerline x=382 -->
+  <line x1="382" y1="32" x2="382" y2="204" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Point S -->
+  <circle cx="344" cy="94" r="3.5" fill="#dc2626"/>
+  <text x="330" y="88" font-size="12" font-weight="700" fill="#dc2626">S</text>
+  <!-- ey and ez dimensions -->
+  <line x1="330" y1="94" x2="330" y2="118" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="313" y="110" font-size="11.5" font-weight="700" fill="#dc2626">ey</text>
+  <line x1="344" y1="74" x2="382" y2="74" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="354" y="68" font-size="11.5" font-weight="700" fill="#dc2626">ez</text>
+  <!-- h/2, h/2, b, t -->
+  <line x1="478" y1="44" x2="478" y2="118" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="478" y1="118" x2="478" y2="192" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="486" y="86" font-size="12" font-weight="700" fill="#0f172a">h/2</text>
+  <text x="486" y="158" font-size="12" font-weight="700" fill="#0f172a">h/2</text>
+  <line x1="382" y1="216" x2="458" y2="216" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="415" y="232" font-size="12" font-weight="700" fill="#0f172a">b</text>
+  <text x="360" y="156" font-size="11.5" font-weight="700" fill="#0f172a">t</text>
+  <text x="430" y="178" font-size="11.5" font-weight="700" fill="#0f172a">t</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：不等邊 L 型角鋼 (a) 與對稱 C 型槽鋼 (b) 之薄壁斷面與剪力中心座標定義</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>剪力中心（Shear Center, $S$）物理定義</strong>：外加橫向剪力必須通過之點，使斷面內剪力流（Shear Flow, $q$）所產生之內扭矩與外剪力矩平衡，梁僅產生純撓曲而不發生扭轉（Twist）。</li><li><strong>圖 (a) 不等邊 L 型角鋼（秒殺＋嚴謹證明）</strong>：</li></ol>
+<ul><li>任何由<strong>兩條直線薄壁元件相交</strong>組成之斷面（如角鋼 L、T 型鋼、十字形斷面），兩肢內之剪力流合力 $F_1, F_2$ 皆<strong>沿各自肢板中心線作用</strong>，兩力作用線必交會於兩肢中心線之交點 $O$！</li><li>依題圖，$y$ 軸與 $z$ 軸正沿兩肢中心線繪設，故交點 $O$ 即座標原點 $\implies \mathbf{e_y = 0,\; e_z = 0}$！</li></ul>
+<ol start="3"><li><strong>圖 (b) 對稱 C 型槽鋼（必背經典推導）</strong>：</li></ol>
+<ul><li>因斷面對水平 $z$ 軸上下對稱，剪力中心必落於對稱軸上 $\implies \mathbf{e_y = 0}$。</li><li>令垂直剪力 $V_y$ 通過 $S$（距腹板中心線左側距離 $e_z$），由上、下翼板剪力流合力 $F_f$ 構成力偶平衡 $V_y e_z = F_f h$，導出經典解答：$\mathbf{e_z = \dfrac{3b^2}{h + 6b}}$！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

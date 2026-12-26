@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 營建管理 Q4】工程經濟設備汰換分析：邊際年度最低成本與最低等值年均成本（EUAC）精算｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師營建管理第四題（25 分）完整詳解：工廠購置新設備（2022 市值 P = 100,000 元，MARR = 10%），逐年已知殘值、借貸利息攤提成本（恰等於期初殘值 × 10%）與營運成本。(一) 逐年計算設備年度邊際成本（折舊損失 + 借貸利息 + 營運成本），依序為 2023 年 36,000、2024 年 30,500、2025 年 26,500、2026 年 29,000、2027 年 32,500 元，故單年最低成本出現在 2025 年（第 3 年），為 26,500 元；(二) 考慮資金時間價值（MARR = 10%）計算持有 n 年之等值年均成本 EUAC(n)，依序為 36,000.00、33,380.95、31,302.11、30,806.08、31,083.54 元，故最低等值年均成本出現在 2026 年（經濟使用年限 N* = 4 年），最低 EUAC = 30,806.08 元！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 營建管理
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">營建管理</span><span class="tag tag-code">規範｜工程經濟學</span><span class="tag tag-code">規範｜等值年均成本(EUAC)</span><span class="tag tag-code">規範｜經濟使用年限(ESL)</span><span class="tag tag-code">規範｜資金回收成本(CR)</span><span class="tag tag-code">規範｜邊際成本法則</span><span class="tag tag-policy">時事｜營造重機具汰舊換新財務決策</span><span class="tag tag-policy">時事｜全生命週期成本評估(LCCA)</span></div>
+      <h1>【111 營建管理 Q4】工程經濟設備汰換分析：邊際年度最低成本與最低等值年均成本（EUAC）精算</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：營建管理 ｜ 難度：★★★☆☆（工程經濟必考經典表格精算題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>四、某工廠考慮購入新設備，其 2022 年市值為 $100{,}000\text{ 元}$。若該工廠之最低吸引投資報酬率（Minimum Attractive Rate of Return, MARR）為 $10\%$，下表為該新設備之詳細資訊：</p>
+<table><thead><tr><th>年度</th><th>殘值（元）</th><th>借貸利息攤提成本（元）</th><th>營運成本（元）</th></tr></thead><tbody><tr><td>2022</td><td>$100{,}000$</td><td>$-$</td><td>$-$</td></tr><tr><td>2023</td><td>$75{,}000$</td><td>$10{,}000$</td><td>$1{,}000$</td></tr><tr><td>2024</td><td>$55{,}000$</td><td>$7{,}500$</td><td>$3{,}000$</td></tr><tr><td>2025</td><td>$40{,}000$</td><td>$5{,}500$</td><td>$6{,}000$</td></tr><tr><td>2026</td><td>$25{,}000$</td><td>$4{,}000$</td><td>$10{,}000$</td></tr><tr><td>2027</td><td>$10{,}000$</td><td>$2{,}500$</td><td>$15{,}000$</td></tr></tbody></table>
+<p>試算出：<br>(一) 該設備之最低成本出現在那一年度？為多少？<br>(二) 最低等值年均成本（Equivalent Uniform Annual Cost, EUAC）為多少？（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年營建管理Q4設備邊際年成本MC與等值年均成本EUAC曲線對照圖">
+  <rect x="0" y="0" width="560" height="220" fill="#ffffff"/>
+  <!-- Axes: x=75..495 (years 1..5 at x=125,205,285,365,445), y=25..175 (cost 25000..38000) -->
+  <!-- y mapping: cost 25000 -> y=170, cost 38000 -> y=30 => y = 170 - (cost-25000)*(140/13000) -->
+  <line x1="75" y1="175" x2="500" y2="175" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="75" y1="22" x2="75" y2="175" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Horizontal grid lines: 26k(159.2), 30k(116.2), 34k(73.1), 38k(30) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3">
+    <line x1="75" y1="159" x2="495" y2="159"/>
+    <line x1="75" y1="116" x2="495" y2="116"/>
+    <line x1="75" y1="73" x2="495" y2="73"/>
+    <line x1="75" y1="30" x2="495" y2="30"/>
+  </g>
+  <text x="24" y="163" font-size="10.5" fill="#475569">26,000</text>
+  <text x="24" y="120" font-size="10.5" fill="#475569">30,000</text>
+  <text x="24" y="77" font-size="10.5" fill="#475569">34,000</text>
+  <text x="24" y="34" font-size="10.5" fill="#475569">38,000</text>
+  <!-- X labels -->
+  <text x="106" y="192" font-size="11" font-weight="700" fill="#0f172a">2023(n=1)</text>
+  <text x="186" y="192" font-size="11" font-weight="700" fill="#0f172a">2024(n=2)</text>
+  <text x="266" y="192" font-size="11" font-weight="700" fill="#0f172a">2025(n=3)</text>
+  <text x="346" y="192" font-size="11" font-weight="700" fill="#0f172a">2026(n=4)</text>
+  <text x="426" y="192" font-size="11" font-weight="700" fill="#0f172a">2027(n=5)</text>
+  <!-- Marginal Cost MC curve (blue dashed): (125,51.5), (205,110.8), (285,153.8), (365,126.9), (445,89.2) -->
+  <polyline points="125,51.5 205,110.8 285,153.8 365,126.9 445,89.2" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6,3"/>
+  <g fill="#0284c7">
+    <circle cx="125" cy="51.5" r="4"/><circle cx="205" cy="110.8" r="4"/><circle cx="285" cy="153.8" r="5"/>
+    <circle cx="365" cy="126.9" r="4"/><circle cx="445" cy="89.2" r="4"/>
+  </g>
+  <text x="234" y="169" font-size="10.5" font-weight="700" fill="#0284c7">MC最低: 26,500 (2025)</text>
+  <!-- EUAC curve (red solid): (125,51.5), (205,79.7), (285,102.1), (365,107.5), (445,104.5) -->
+  <polyline points="125,51.5 205,79.7 285,102.1 365,107.5 445,104.5" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <g fill="#dc2626">
+    <circle cx="125" cy="51.5" r="4"/><circle cx="205" cy="79.7" r="4"/><circle cx="285" cy="102.1" r="4"/>
+    <circle cx="365" cy="107.5" r="5.5"/><circle cx="445" cy="104.5" r="4"/>
+  </g>
+  <text x="256" y="88" font-size="11" font-weight="700" fill="#dc2626">EUAC最低: 30,806.08 (2026)</text>
+  <!-- Legend -->
+  <line x1="355" y1="32" x2="385" y2="32" stroke="#dc2626" stroke-width="2.6"/>
+  <text x="392" y="36" font-size="11" font-weight="700" fill="#dc2626">EUAC(n) 等值年均成本</text>
+  <line x1="355" y1="50" x2="385" y2="50" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6,3"/>
+  <text x="392" y="54" font-size="11" font-weight="700" fill="#0284c7">MC(k) 單年邊際成本</text>
+  <text x="48" y="212" font-size="10.5" fill="#475569">▲ 經濟年限法則：MC4 (29,000) &lt; EUAC3 (31,302) 續留至第 4 年，MC5 (32,500) &gt; EUAC4 達最低點</text>
+</svg>
+<div class="exam-figure-caption">▲ 設備單年邊際成本 MC(k) 與等值年均成本 EUAC(n) 變化曲線與經濟使用年限（N* = 4 年）判讀圖</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>一眼看穿表格隱藏的數學巧合（檢核表數據！）</strong>：</li></ol>
+<ul><li>觀察「借貸利息攤提成本」欄：$10{,}000 = 100{,}000 \times 10\%$、$7{,}500 = 75{,}000 \times 10\%$、$5{,}500 = 55{,}000 \times 10\%$、$4{,}000 = 40{,}000 \times 10\%$、$2{,}500 = 25{,}000 \times 10\%$！</li><li>它正好就是每年「<strong>期初市值（上年度殘值 $S_{k-1}$）之資金機會成本 $i \cdot S_{k-1}$</strong>」！這代表「<strong>邊際年成本法（Marginal Cost Method）</strong>」與標準「<strong>資金回收＋營運成本年值法（EUAC Formula）</strong>」兩者在數學上 <strong>100% 完全等價</strong>！</li></ul>
+<ol start="2"><li><strong>兩小題關鍵區辨（別把 2025 與 2026 搞混！）</strong>：</li></ol>
+<ul><li><strong>第 (一) 題（單年邊際成本 $MC_k$ 最低點）</strong>：每年實際發生成本 $=$ 殘值折舊損失 $(S_{k-1} - S_k)$ ＋ 借貸利息 $i S_{k-1}$ ＋ 營運成本 $O_k$。<strong>2025 年（第 3 年）</strong>單年成本最低，為 <strong>$26{,}500\text{ 元}$</strong>！</li><li><strong>第 (二) 題（最低等值年均成本 $EUAC$ 與經濟使用年限 $N^*$）</strong>：雖然 2026 年單年成本微升至 $29{,}000\text{ 元}$，但仍<strong>低於</strong>前 3 年累計之 $EUAC_3 = 31{,}302.11\text{ 元}$，繼續使用第 4 年反而拉低平均年成本至 <strong>$30{,}806.08\text{ 元}$（2026 年，持有 4 年）</strong>，第 5 年（$32{,}500 &gt; 30{,}806$）才反彈回升至 $31{,}083.54\text{ 元}$！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

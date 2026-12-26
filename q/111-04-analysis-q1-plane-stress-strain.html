@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【111 結構分析 Q1】平面應力座標逆反推（σx、σy）與廣義虎克定律平面應變精算｜111年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="111 年土木技師結構分析第一題（20 分）完整詳解：平面應力元素已知剪應力 τxy = -30 MPa，逆時針旋轉 20° 後量得 σx' = +70.8 MPa（拉）、τx'y' = -77.6 MPa；直接反解應力轉換聯立方程式，精算出 σx = +109.96 MPa（拉，原設計值 110 MPa）、σy = -59.98 MPa（壓，原設計值 -60 MPa），再由 E = 25 GPa、ν = 0.2 與 G = 10.417 GPa 代入平面應力廣義虎克定律，求得 εx = +4.878×10⁻³、εy = -3.279×10⁻³、γxy = -2.880×10⁻³ rad。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 111 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 111 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">111 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜平面應力轉換公式</span><span class="tag tag-code">規範｜廣義虎克定律</span><span class="tag tag-code">規範｜剪力模數G</span><span class="tag tag-code">規範｜莫爾圓符號判定</span><span class="tag tag-code">規範｜材料力學</span><span class="tag tag-policy">時事｜橋梁與建築結構應變規監測反算</span><span class="tag tag-policy">時事｜結構安全診斷</span></div>
+      <h1>【111 結構分析 Q1】平面應力座標逆反推（σx、σy）與廣義虎克定律平面應變精算</h1>
+      <div class="article-meta">
+        考別：111 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★☆☆☆（經典材料力學符號防雷題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、有一平面應力元素受應力如下圖(a)所示，當此元素逆鐘向旋轉 $20^\circ$ 後，其應力狀況如下圖(b)所示。假設此應力元素之彈性模數 $E = 25\text{ GPa}$，柏松比 $\nu = 0.2$，請計算應力 $\sigma_x$、$\sigma_y$ 及此元素在 $x$ 及 $y$ 座標系統下之應變 $\varepsilon_x$、$\varepsilon_y$、$\gamma_{xy}$。（20 分）</p>
+<p><strong>考卷提示公式</strong>：</p>
+<div class="math-block">$$\sigma_{x'} = \frac{\sigma_x + \sigma_y}{2} + \frac{\sigma_x - \sigma_y}{2}\cos 2\theta + \tau_{xy}\sin 2\theta,\qquad \tau_{x'y'} = -\frac{\sigma_x - \sigma_y}{2}\sin 2\theta + \tau_{xy}\cos 2\theta$$</div>
+<div class="exam-figure">
+<svg viewBox="0 0 560 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111年結構分析Q1考題原圖：平面應力元素與逆鐘向旋轉20度後應力狀態">
+  <rect x="0" y="0" width="560" height="235" fill="#ffffff"/>
+  <!-- Left: Fig (a) -->
+  <rect x="100" y="65" width="90" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Local axes x, y inside (a) -->
+  <line x1="145" y1="115" x2="178" y2="115" stroke="#475569" stroke-width="1.3"/>
+  <line x1="145" y1="115" x2="145" y2="82" stroke="#475569" stroke-width="1.3"/>
+  <text x="172" y="128" font-size="11" fill="#334155">x</text>
+  <text x="134" y="92" font-size="11" fill="#334155">y</text>
+  <!-- Normal stresses sigma_x, sigma_y (outward arrows) -->
+  <g stroke="#0f172a" stroke-width="1.6" fill="#0f172a">
+    <line x1="190" y1="110" x2="232" y2="110"/><polygon points="235,110 227,106 227,114"/>
+    <line x1="100" y1="110" x2="58" y2="110"/><polygon points="55,110 63,106 63,114"/>
+    <line x1="145" y1="65" x2="145" y2="25"/><polygon points="145,22 141,30 149,30"/>
+    <line x1="145" y1="155" x2="145" y2="195"/><polygon points="145,198 141,190 149,190"/>
+  </g>
+  <!-- Shear stress 30 MPa (tau_xy = -30: top left, right down, bottom right, left up) -->
+  <g stroke="#dc2626" stroke-width="1.6" fill="#dc2626">
+    <line x1="184" y1="57" x2="108" y2="57"/><polygon points="105,57 113,53 113,61"/>
+    <line x1="198" y1="71" x2="198" y2="147"/><polygon points="198,150 194,142 202,142"/>
+    <line x1="106" y1="163" x2="182" y2="163"/><polygon points="185,163 177,159 177,167"/>
+    <line x1="92" y1="149" x2="92" y2="73"/><polygon points="92,70 88,78 96,78"/>
+  </g>
+  <text x="122" y="34" font-size="12.5" font-weight="700" fill="#0f172a">σy</text>
+  <text x="210" y="128" font-size="12.5" font-weight="700" fill="#0f172a">σx</text>
+  <text x="196" y="54" font-size="12" font-weight="700" fill="#dc2626">30 MPa</text>
+  <text x="136" y="220" font-size="12.5" font-weight="700" fill="#0f172a">(a)</text>
+
+  <!-- Right: Fig (b) rotated CCW 20 deg around (385, 110) -->
+  <g transform="translate(385, 110) rotate(-20)">
+    <rect x="-45" y="-45" width="90" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <!-- x', y' axes -->
+    <line x1="0" y1="5" x2="32" y2="5" stroke="#475569" stroke-width="1.3"/>
+    <line x1="0" y1="5" x2="0" y2="-28" stroke="#475569" stroke-width="1.3"/>
+    <text x="20" y="18" font-size="11" fill="#334155">x'</text>
+    <text x="-14" y="-16" font-size="11" fill="#334155">y'</text>
+    <!-- Normal stresses outward: sigma_x'=70.8 MPa, sigma_y' -->
+    <g stroke="#0f172a" stroke-width="1.6" fill="#0f172a">
+      <line x1="45" y1="0" x2="86" y2="0"/><polygon points="89,0 81,-4 81,4"/>
+      <line x1="-45" y1="0" x2="-86" y2="0"/><polygon points="-89,0 -81,-4 -81,4"/>
+      <line x1="0" y1="-45" x2="0" y2="-82"/><polygon points="0,-85 -4,-77 4,-77"/>
+      <line x1="0" y1="45" x2="0" y2="82"/><polygon points="0,85 -4,77 4,77"/>
+    </g>
+    <!-- Shear stress tau_x'y' = -77.6 MPa (top left, right down, bottom right, left up) -->
+    <g stroke="#0284c7" stroke-width="1.6" fill="#0284c7">
+      <line x1="38" y1="-53" x2="-36" y2="-53"/><polygon points="-39,-53 -31,-57 -31,-49"/>
+      <line x1="53" y1="-38" x2="53" y2="36"/><polygon points="53,39 49,31 57,31"/>
+      <line x1="-38" y1="53" x2="36" y2="53"/><polygon points="39,53 31,49 31,57"/>
+      <line x1="-53" y1="38" x2="-53" y2="-36"/><polygon points="-53,-39 -57,-31 -49,-31"/>
+    </g>
+  </g>
+  <!-- Horizontal reference line and 20 deg arc -->
+  <line x1="385" y1="115" x2="482" y2="115" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,2"/>
+  <text x="458" y="106" font-size="11.5" font-weight="700" fill="#0f172a">20°</text>
+  <text x="328" y="34" font-size="12.5" font-weight="700" fill="#0f172a">σy'</text>
+  <text x="468" y="76" font-size="12" font-weight="700" fill="#0f172a">70.8 MPa</text>
+  <text x="442" y="168" font-size="12" font-weight="700" fill="#0284c7">77.6 MPa</text>
+  <text x="376" y="220" font-size="12.5" font-weight="700" fill="#0f172a">(b)</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：平面應力元素 (a) 與逆鐘向旋轉 20° 後應力狀態 (b)</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>成敗關鍵只在「兩個剪應力正負號」！</strong></li></ol>
+<ul><li>依材料力學標準正號規約（與題幹提示公式一致）：正向應力<strong>拉為正、壓為負</strong>；剪應力在 $+x$ 面（右面）指向 $+y$（向上）為正。</li><li>細讀原圖 (a)：右面 $30\text{ MPa}$ 箭頭指向<strong>下（$-y$）</strong>、頂面指向<strong>左（$-x$）</strong> $\implies \mathbf{\tau_{xy} = -30\text{ MPa}}$！</li><li>細讀原圖 (b)：旋轉角逆時針 $\theta = +20^\circ$（$2\theta = 40^\circ$）；$+x'$ 面正向箭頭向外 $\implies \mathbf{\sigma_{x'} = +70.8\text{ MPa}}$；$+x'$ 面剪應力箭頭指向 <strong>$-y'$（右下）</strong> $\implies \mathbf{\tau_{x'y'} = -77.6\text{ MPa}}$！</li></ul>
+<ol start="2"><li><strong>解題順序</strong>：先由 $\tau_{x'y'}$ 公式直接解出 $\dfrac{\sigma_x - \sigma_y}{2}$，再代入 $\sigma_{x'}$ 公式求出 $\dfrac{\sigma_x + \sigma_y}{2}$，聯立得 $\sigma_x = \mathbf{+109.96\text{ MPa}}$（原始整數設計值 $+110$）、$\sigma_y = \mathbf{-59.98\text{ MPa}}$（原始設計值 $-60$），最後代入平面應力廣義虎克定律求三項應變！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《111年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>
