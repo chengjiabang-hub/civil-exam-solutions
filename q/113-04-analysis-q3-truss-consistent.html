@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 結構分析 Q3】靜不定桁架含雙桿製造瑕疵（AB 短 0.02L、BD 長 0.01L）：諧合變位法求各桿內力｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師結構分析第三題完整詳解：嚴格依題目指定之「諧合變位法」解除斜桿 AD 為靜定基本結構，建立單位虛力系統與雙桿製造誤差變位 Δ10 = +0.004L、柔度係數 f11 = (341/25) L/(EA)，精確解得斜桿壓力 N_AD = N_BC = -(1/3410)EA、水平桿拉力 +(3/17050)EA、垂直桿拉力 +(2/8525)EA，並通過虛功零閉合反驗。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜諧合變位法</span><span class="tag tag-code">規範｜靜不定桁架</span><span class="tag tag-code">規範｜製造瑕疵內力</span><span class="tag tag-code">規範｜單位力法虛功原理</span><span class="tag tag-policy">時事｜鋼構預鑄桁架組裝公差</span><span class="tag tag-policy">時事｜施工誤差殘留應力</span></div>
+      <h1>【113 結構分析 Q3】靜不定桁架含雙桿製造瑕疵（AB 短 0.02L、BD 長 0.01L）：諧合變位法求各桿內力</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★☆☆（經典結構學必考指定解法題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如下圖所示之桁架結構，各桿件的彈性模數 $E$ 均相同。$AB$、$AC$、$BD$ 及 $CD$ 桿件的斷面積為 $2A$，$AD$ 及 $BC$ 斜桿的斷面積為 $A$。若因施作瑕疵，$AB$ 桿短了 $0.02\,L$，$BD$ 桿件長了 $0.01\,L$。請以諧合變位法（Method of Consistent Deformations）求各桿件的內力。（未依指定方法作答，整題以零分計。）（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="113年結構分析Q3考題原圖：3L×4L靜不定X型斜撐桁架">
+  <rect x="0" y="0" width="460" height="280" fill="#ffffff"/>
+  <!-- Truss nodes: A=(150,210), B=(270,210), C=(150,50), D=(270,50) => width=120(3L), height=160(4L) -->
+  <!-- Diagonals (area A, slightly thinner) -->
+  <line x1="150" y1="210" x2="270" y2="50" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="270" y1="210" x2="150" y2="50" stroke="#0f172a" stroke-width="2.2"/>
+  <!-- Outer frame members (area 2A, thicker) -->
+  <line x1="150" y1="210" x2="270" y2="210" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="50" x2="270" y2="50" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="210" x2="150" y2="50" stroke="#0f172a" stroke-width="4"/>
+  <line x1="270" y1="210" x2="270" y2="50" stroke="#0f172a" stroke-width="4"/>
+  <!-- Hinged nodes -->
+  <circle cx="150" cy="210" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="270" cy="210" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="150" cy="50" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="270" cy="50" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Support A: Pin -->
+  <polygon points="150,214 140,228 160,228" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="134" y1="228" x2="166" y2="228" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Support B: Roller -->
+  <circle cx="270" cy="221" r="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="254" y1="228" x2="286" y2="228" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Node labels -->
+  <text x="130" y="214" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+  <text x="282" y="214" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+  <text x="130" y="54" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
+  <text x="282" y="54" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">D</text>
+  <!-- Dimensions: 3L bottom, 4L right -->
+  <line x1="150" y1="252" x2="270" y2="252" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="150" y1="234" x2="150" y2="260" stroke="#64748b" stroke-width="1"/>
+  <line x1="270" y1="234" x2="270" y2="260" stroke="#64748b" stroke-width="1"/>
+  <text x="200" y="268" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">3L</text>
+  <line x1="316" y1="50" x2="316" y2="210" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="286" y1="50" x2="324" y2="50" stroke="#64748b" stroke-width="1"/>
+  <line x1="286" y1="210" x2="324" y2="210" stroke="#64748b" stroke-width="1"/>
+  <text x="325" y="135" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">4L</text>
+  <!-- Area & flaw legend -->
+  <text x="348" y="88" font-size="11.5" fill="#334155">外框 4 桿：2A</text>
+  <text x="348" y="106" font-size="11.5" fill="#334155">斜桿 AD, BC：A</text>
+  <text x="348" y="168" font-size="11.5" fill="#dc2626">AB 短 0.02L</text>
+  <text x="348" y="186" font-size="11.5" fill="#0284c7">BD 長 0.01L</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：3L×4L 一次內部靜不定桁架（施作瑕疵：AB 短 0.02L、BD 長 0.01L）</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>靜不定度判別與基本結構選擇</strong>：</li></ol>
+<ul><li>桿數 $m = 6$、反力數 $r = 3$、節點數 $j = 4 \implies \text{靜不定度 } = m + r - 2j = 6 + 3 - 8 = 1$（一次<strong>內部</strong>靜不定；因無外力，所有外部支承反力恆為 $0$）。</li><li>依題目指定採<strong>諧合變位法</strong>：切開斜桿 $AD$ 作為靜定基本結構，設冗力 $X = N_{AD}$（拉力為正），並以單位虛力系統 $n_i$（對應 $X = +1$）計算 $\Delta_{10}$ 與 $f_{11}$。</li></ul>
+<ol start="2"><li><strong>符號物理直覺雙重驗證（絕不搞反拉壓號！）</strong>：</li></ol>
+<ul><li>製造短了的桿件（$AB$ 短 $0.02L$）要強行裝入，必被拉長（傾向使 $AB$ 受<strong>拉力</strong>、$AD$ 受壓力）；製造長了的桿件（$BD$ 長 $0.01L$）必被擠壓（傾向使 $BD$ 受壓力、$AD$ 受拉力）。</li><li>因 $AB$ 造成之切口張開量 $|(-3/5)(-0.02L)| = +0.012L$ 大於 $BD$ 造成之重疊量 $|(-4/5)(+0.01L)| = -0.008L$，淨效應使切口拉開 $+0.004L$，因此最終冗力 $X = N_{AD}$ 必為<strong>壓力（負值）</strong>，外框四桿皆受<strong>拉力（正值）</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

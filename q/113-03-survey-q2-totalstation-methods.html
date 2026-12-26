@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 工程測量 Q2】全測站由兩已知控制點觀測第三未知點平面坐標之方式、精度比較與最佳選擇｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師工程測量第二題完整詳解：系統歸納全測站由兩已知點 A、B 測定未知點 P 之 5 大幾何定位方式（極坐標法、前方交會、測邊交會、聯合邊角交會、自由測站／邊角後方交會），並以誤差傳播與誤差橢圓深入比較各方式精度差異，提出「多餘觀測＋幾何交會角＋現場通視條件」實務最佳選擇準則。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 工程測量（包括平面測量與施工測量）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">工程測量</span><span class="tag tag-code">規範｜全測站經緯儀</span><span class="tag tag-code">規範｜極坐標法</span><span class="tag tag-code">規範｜前方交會法</span><span class="tag tag-code">規範｜測邊交會法</span><span class="tag tag-code">規範｜自由測站後方交會</span><span class="tag tag-code">規範｜誤差橢圓與幾何強度</span><span class="tag tag-policy">時事｜工程控制網測量品管</span><span class="tag tag-policy">時事｜多餘觀測與最小二乘平差</span></div>
+      <h1>【113 工程測量 Q2】全測站由兩已知控制點觀測第三未知點平面坐標之方式、精度比較與最佳選擇</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：工程測量（包括平面測量與施工測量） ｜ 難度：★★★☆☆（經典測量觀念與誤差分析題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、利用全測站經緯儀從兩個已知控制點觀測第三個未知點之平面坐標，有幾種方式？各方式之精度是否相同？實務上應如何決定何種方法為最佳？（25 分）</p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與得分架構（免費試閱）</h3>
+<ol><li><strong>徹底掌握全測站（Total Station）可同時高精度測角（$\theta$）與測距（$S$）的特性</strong>：</li></ol>
+<ul><li>已知兩控制點 $A(E_A, N_A)$、$B(E_B, N_B)$，欲測第三點 $P(E_P, N_P)$，依「<strong>設站位置（設於已知點 vs 設於未知點）</strong>」與「<strong>觀測量組合（純測角、純測距、邊角併用）</strong>」，共可歸納為 <strong>5 種主要施測方式</strong>（含基本 4 法與現代全測站最常用的自由測站法）。</li></ul>
+<ol start="2"><li><strong>三個子題精準破題</strong>：</li></ol>
+<ul><li><strong>一、有幾種方式（約 10 分）</strong>：畫出五法幾何示意圖並條列觀測量與自由度（多餘觀測數 $r$）：① 單站極坐標法（導線支點法）、② 前方交會法（純測角）、③ 測邊交會法（純測距）、④ 邊角聯合交會法（雙站全測站測角測距）、⑤ 自由測站法（設站於 $P$ 點觀測 $A、B$ 之邊角後方交會）。</li><li><strong>二、各方式精度是否相同（約 8 分）</strong>：<strong>不相同！</strong> 詳述原因在於 (a) 觀測量精度的物理差異（現代 EDM 測距精度常優於長距離測角橫向誤差）、(b) <strong>幾何圖形強度（交會角 $\gamma$ 對誤差橢圓之放大效應）</strong>、(c) <strong>多餘觀測數（$r$）與檢核平差能力</strong>。</li><li><strong>三、實務上如何決定最佳方法（約 7 分）</strong>：建立「精度需求與檢核性 → 現場通視與架站安全性 → 作業效率與經濟成本」三大決策流程，並指出實務最推薦方案！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

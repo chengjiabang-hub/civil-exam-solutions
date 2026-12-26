@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 結構分析 Q2】對稱折線開口薄壁梁截面剪力中心 S 與頂點 o 之距離 e 求解｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師結構分析第二題完整詳解：透過對對稱折點 o 取力矩和消去兩段 45° 斜板貢獻，精確推導截面慣性矩 Iz = 62.46×10^6 mm^4 與垂直折邊剪力合力 Fv = 1178.31 N，解得剪力中心距 o 點距離 |e| = 23.57 mm，並以數值積分與物理直覺嚴謹證實 S 實際位於 o 點右側（圖示 +z 方向為負，即 e = -23.57 mm）！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜材料力學剪力流</span><span class="tag tag-code">規範｜剪力中心ShearCenter</span><span class="tag tag-code">規範｜薄壁開口斷面</span><span class="tag tag-code">規範｜慣性矩積分</span><span class="tag tag-code">規範｜力矩平衡方向辨識</span><span class="tag tag-policy">時事｜冷彎薄壁型鋼C型與折邊構件</span><span class="tag tag-policy">時事｜防扭轉支承設計</span></div>
+      <h1>【113 結構分析 Q2】對稱折線開口薄壁梁截面剪力中心 S 與頂點 o 之距離 e 求解</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★★★☆（高鑑別度薄壁力學＋方向陷阱題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、均勻厚度之開口薄壁梁，截面如下圖所示，其厚度為 $t$，此截面受到剪力 $V = 10\text{ kN}$ 作用。設 $a = 80\text{ mm}$、$h = 100\text{ mm}$、$t = 15\text{ mm}$，則剪力中心 $S$ 與 $o$ 點之距離 $e = \text{？}$（20 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 460 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="113年結構分析Q2考題原圖：對稱45度折線開口薄壁截面與剪力中心S標示圖">
+  <rect x="0" y="0" width="460" height="275" fill="#ffffff"/>
+  <!-- Symmetry axis z pointing LEFT from o=(210,138) -->
+  <line x1="255" y1="138" x2="92" y2="138" stroke="#0f172a" stroke-width="1.3"/>
+  <polygon points="86,138 95,134 95,142" fill="#0f172a"/>
+  <text x="86" y="156" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">z</text>
+  <!-- Cross section thick path: top vertical (275,26 to 275,73), upper 45deg (275,73 to 210,138), lower 45deg (210,138 to 275,203), bottom vertical (275,203 to 275,250) -->
+  <!-- Draw as double-line wall of thickness ~10px -->
+  <path d="M 271 26 L 271 71 L 204 138 L 271 205 L 271 250 L 281 250 L 281 201 L 218 138 L 281 75 L 281 26 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Point o at vertex (211,138) -->
+  <circle cx="211" cy="138" r="3.5" fill="#0f172a"/>
+  <text x="196" y="128" font-size="14" font-weight="700" fill="#0f172a">o</text>
+  <!-- Point S drawn to the left as in original exam schematic -->
+  <circle cx="146" cy="138" r="3.5" fill="#0f172a"/>
+  <text x="140" y="128" font-size="14" font-weight="700" fill="#0f172a">S</text>
+  <!-- Dimension e between S and o -->
+  <line x1="146" y1="146" x2="146" y2="168" stroke="#0f172a" stroke-width="1"/>
+  <line x1="211" y1="146" x2="211" y2="168" stroke="#0f172a" stroke-width="1"/>
+  <line x1="148" y1="160" x2="209" y2="160" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="174" y="155" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">e</text>
+  <!-- 45 deg angle arc -->
+  <path d="M 244 138 A 33 33 0 0 0 234 115" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="249" y="131" font-size="13" font-weight="600" fill="#0f172a">45°</text>
+  <!-- Thickness t callout on lower 45-deg leg -->
+  <line x1="258" y1="164" x2="245" y2="177" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="229" y1="193" x2="217" y2="205" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="210" y="216" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">t</text>
+  <!-- Right side vertical dimensions: a, h, h, a -->
+  <line x1="292" y1="26" x2="322" y2="26" stroke="#64748b" stroke-width="1"/>
+  <line x1="292" y1="73" x2="322" y2="73" stroke="#64748b" stroke-width="1"/>
+  <line x1="292" y1="138" x2="322" y2="138" stroke="#64748b" stroke-width="1"/>
+  <line x1="292" y1="203" x2="322" y2="203" stroke="#64748b" stroke-width="1"/>
+  <line x1="292" y1="250" x2="322" y2="250" stroke="#64748b" stroke-width="1"/>
+  <line x1="312" y1="26" x2="312" y2="250" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="322" y="54" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">a</text>
+  <text x="322" y="110" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">h</text>
+  <text x="322" y="175" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">h</text>
+  <text x="322" y="232" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">a</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：均勻厚度 t 開口薄壁折線截面（a=80 mm, h=100 mm, t=15 mm, 45°）</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>選「頂點 $o$」當力矩中心，直接省掉一半積分運算！</strong>：</li></ol>
+<ul><li>兩段 $45^\circ$ 斜板的作用線<strong>恰好直接通過頂點 $o$</strong>，其剪力流對 $o$ 點之力臂恆為 $0$！因此對 $o$ 點取力矩和時，<strong>只需計算上下兩段長度為 $a$ 的垂直翼板剪力 $F_v$</strong>（水平力臂均為 $h$），計算量驟減一半！</li></ul>
+<ol start="2"><li><strong>重大物理方向揭密（破解原圖示意位置陷阱！）</strong>：</li></ol>
+<ul><li>雖然考卷示意圖將 $S$ 畫在 $o$ 點左側，但只要確實畫出剪力流箭頭方向就會發現：當垂直向下剪力 $V$ 作用時，<strong>上下兩段垂直翼板（位於 $o$ 點右側距離 $h$ 處）的剪力流皆垂直向下</strong>，與外力 $V$ 同向！因此兩段垂直板對 $o$ 點皆產生順時針力矩，<strong>剪力中心 $S$ 的真實物理位置必然落在 $o$ 點右側（截面開口內側）$23.57\text{ mm}$ 處</strong>，亦即沿圖示向左 $+z$ 軸之坐標為 <strong>$e = -23.57\text{ mm}$</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

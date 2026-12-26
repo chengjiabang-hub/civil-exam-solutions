@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 結構設計 Q1】RC 雙筋矩形梁極限分析：壓力筋未降伏求解 c、Mn、ε's 與 φ｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師結構設計第一題完整詳解：透過試算驗證壓力筋未降伏（ε's &lt; εty），建立中性軸二次方程式（嚴謹扣除受壓筋置換混凝土面積 0.85f'cA's），解得 c=12.56 cm、Mn=50.23 tf-m、ε's=0.00133、φ=0.90，並附土木 401-112 拉力控制界限對照。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 結構設計（包括鋼筋混凝土設計與鋼結構設計）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜土木401-112</span><span class="tag tag-code">規範｜雙筋梁分析</span><span class="tag tag-code">規範｜強度折減係數φ</span><span class="tag tag-code">規範｜扣除置換混凝土面積</span><span class="tag tag-policy">時事｜耐震延性梁設計</span><span class="tag tag-policy">時事｜SD420W/SD550W高強度鋼筋</span></div>
+      <h1>【113 結構設計 Q1】RC 雙筋矩形梁極限分析：壓力筋未降伏求解 c、Mn、ε's 與 φ</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★☆☆（經典必拿計算題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、如圖所示受撓曲作用之雙筋混凝土矩形梁斷面，採用 $5$ 根 $D25$ 拉力鋼筋總面積為 $A_s = 25.3\text{ cm}^2$，$2$ 根 $D25$ 壓力鋼筋總面積為 $A'_s = 10.1\text{ cm}^2$，鋼筋降伏強度 $f_y = 4200\text{ kgf/cm}^2$，混凝土抗壓強度 $f'_c = 280\text{ kgf/cm}^2$，矩形梁寬 $b = 32\text{ cm}$，有效深度 $d = 53\text{ cm}$。在 $\varepsilon_c = 0.003$ 的極限狀態下，已知拉力鋼筋應力降伏，求此極限狀態的中性軸 $c$、彎矩計算強度 $M_n$、壓力筋應變 $\varepsilon'_s$ 及強度折減係數 $\phi$。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 600 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="113年結構設計Q1考題原圖：雙筋矩形梁斷面與線性應變分布圖">
+  <rect x="0" y="0" width="600" height="265" fill="#ffffff"/>
+  <!-- Beam Cross Section: b=32cm (112px), total height ~200px -->
+  <rect x="120" y="28" width="112" height="196" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Top compression bars hatched box A's -->
+  <rect x="136" y="45" width="80" height="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="142" y1="57" x2="152" y2="45" stroke="#0f172a" stroke-width="1"/>
+  <line x1="158" y1="57" x2="168" y2="45" stroke="#0f172a" stroke-width="1"/>
+  <line x1="174" y1="57" x2="184" y2="45" stroke="#0f172a" stroke-width="1"/>
+  <line x1="190" y1="57" x2="200" y2="45" stroke="#0f172a" stroke-width="1"/>
+  <line x1="206" y1="57" x2="214" y2="47" stroke="#0f172a" stroke-width="1"/>
+  <text x="166" y="75" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A's</text>
+  <!-- Bottom tension bars hatched box As -->
+  <rect x="136" y="190" width="80" height="14" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="142" y1="204" x2="154" y2="190" stroke="#0f172a" stroke-width="1"/>
+  <line x1="158" y1="204" x2="170" y2="190" stroke="#0f172a" stroke-width="1"/>
+  <line x1="174" y1="204" x2="186" y2="190" stroke="#0f172a" stroke-width="1"/>
+  <line x1="190" y1="204" x2="202" y2="190" stroke="#0f172a" stroke-width="1"/>
+  <line x1="206" y1="204" x2="215" y2="193" stroke="#0f172a" stroke-width="1"/>
+  <text x="167" y="182" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">As</text>
+  <!-- Dimension d=53cm on left -->
+  <line x1="96" y1="28" x2="96" y2="197" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="90" y1="28" x2="102" y2="28" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="90" y1="197" x2="102" y2="197" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="48" y="118" font-size="13" font-weight="600" fill="#0f172a">53 cm</text>
+  <!-- Dimension b=32cm on bottom -->
+  <line x1="120" y1="240" x2="232" y2="240" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="120" y1="234" x2="120" y2="246" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="232" y1="234" x2="232" y2="246" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="155" y="258" font-size="13" font-weight="600" fill="#0f172a">32 cm</text>
+  <!-- Dimension d'=7cm on top right -->
+  <line x1="246" y1="28" x2="246" y2="51" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="240" y1="28" x2="252" y2="28" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="240" y1="51" x2="252" y2="51" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="258" y="44" font-size="12.5" font-weight="600" fill="#0f172a">7 cm</text>
+
+  <!-- Strain Diagram on Right -->
+  <line x1="405" y1="28" x2="405" y2="224" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Neutral axis around y = 68 -->
+  <line x1="312" y1="197" x2="462" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Top strain eps_c = 0.003 -->
+  <line x1="405" y1="28" x2="462" y2="28" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="410" y="18" font-size="12.5" font-weight="700" fill="#0f172a">εc = 0.003</text>
+  <!-- eps_s' line at y=51 -->
+  <line x1="405" y1="51" x2="438" y2="51" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="382" y="55" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">ε's</text>
+  <!-- eps_s line at y=197 -->
+  <line x1="312" y1="197" x2="405" y2="197" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="413" y="201" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">εs</text>
+  <!-- c dimension -->
+  <line x1="486" y1="28" x2="486" y2="92" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="480" y1="28" x2="492" y2="28" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="480" y1="92" x2="492" y2="92" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="498" y="65" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">c</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：RC 雙筋矩形梁斷面尺寸（32×53 cm, d'=7 cm）與極限應變分布圖</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>先假設壓力筋降伏，立即用相似三角形檢核 $\varepsilon'_s$</strong>：</li></ol>
+<ul><li>本題壓力筋面積占比偏高（$A'_s / A_s = 10.1 / 25.3 \approx 40\%$），且 $d' = 7\text{ cm}$ 較深，假設壓力筋降伏時試算得 $c \approx 10.23\text{ cm} \Rightarrow \varepsilon'_s = 0.00095 \ll \varepsilon_{ty} = 0.002059$，<strong>壓力筋並未降伏！</strong></li></ul>
+<ol start="2"><li><strong>改以 $f'_s = E_s \varepsilon'_s = 6120\left(\dfrac{c - d'}{c}\right)$ 列軸力平衡二次方程式</strong>：</li></ol>
+<ul><li>依台灣規範（及本卷第二題 $P_{nb} = 230\text{ tf}$ 驗證之同一出題慣例），受壓鋼筋合力應扣除置換混凝土面積 $0.85 f'_c A'_s$，一次解出精確中性軸 $c = 12.56\text{ cm}$，再依序求得 $M_n$、$\varepsilon'_s$ 與 $\phi$。</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

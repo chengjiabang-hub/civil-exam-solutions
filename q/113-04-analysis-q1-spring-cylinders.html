@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 結構分析 Q1】雙彈性圓管與線彈簧串並聯含間隙 Δ 軸壓平衡：求壓縮量 δA、δB 與位移 DA、DB｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師結構分析第一題完整詳解：透過剛性蓋板與剛性基板之自由體圖（平衡條件）及間隙密合變形諧和（δk = Δ + δA），直接推導出圓管壓縮量 δA = (P - kΔ)/(k + kA)、δB = P/kB，以及 A、B 兩點絕對向下位移 DB = P/kB 與 DA = P/kB + (P - kΔ)/(k + kA)，並附極端值檢核與雙線性勁度物理詮釋。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜材料力學軸力變形</span><span class="tag tag-code">規範｜靜不定串並聯彈簧</span><span class="tag tag-code">規範｜初始間隙密合分析</span><span class="tag tag-code">規範｜變形諧和條件</span><span class="tag tag-policy">時事｜橋梁隔震支承與限位緩衝裝置</span><span class="tag tag-policy">時事｜雙線性勁度結構行為</span></div>
+      <h1>【113 結構分析 Q1】雙彈性圓管與線彈簧串並聯含間隙 Δ 軸壓平衡：求壓縮量 δA、δB 與位移 DA、DB</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★☆☆☆（經典材料力學必拿分符號推導題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、下圖中，彈性圓管 $A$，其勁度（stiffness）為 $k_A$；彈性圓管 $B$，其勁度為 $k_B$，圓管 $A$ 與圓管 $B$ 以剛性基板連接。基板與蓋板間有彈力常數為 $k$ 之線彈簧連接。未施加外力 $P$ 時，蓋板與圓管 $A$ 有間隙 $\Delta$。施加外力 $P$ 使間隙密合，且圓管 $A$ 及圓管 $B$ 均產生壓縮量。求平衡時，圓管 $A$ 及圓管 $B$ 的壓縮量 $\delta_A$、$\delta_B$，以及 $A$ 點與 $B$ 點之向下位移 $D_A$、$D_B$。（20 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 540 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="113年結構分析Q1考題原圖：彈性圓管A、B與線彈簧k及間隙Δ軸壓系統">
+  <rect x="0" y="0" width="540" height="280" fill="#ffffff"/>
+  <!-- Force P arrow -->
+  <line x1="250" y1="14" x2="250" y2="48" stroke="#0f172a" stroke-width="2.5"/>
+  <polygon points="250,56 244,44 256,44" fill="#0f172a"/>
+  <text x="230" y="34" font-size="15" font-style="italic" font-weight="700" fill="#0f172a">P</text>
+  <!-- Rigid Cap -->
+  <rect x="195" y="56" width="110" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="278" y1="56" x2="298" y2="42" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="302" y="46" font-size="12.5" font-weight="600" fill="#0f172a">蓋板（剛性）</text>
+  <!-- Gap Delta between y=68 and y=96 -->
+  <line x1="160" y1="68" x2="188" y2="68" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="160" y1="96" x2="188" y2="96" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="170" y1="68" x2="170" y2="96" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="142" y="87" font-size="14" font-weight="700" fill="#0f172a">Δ</text>
+  <!-- Elastic Cylinder A (two walls: x=204..220 and x=280..296, y=96..170) -->
+  <rect x="204" y="96" width="16" height="74" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="280" y="96" width="16" height="74" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Point A label -->
+  <line x1="185" y1="96" x2="204" y2="96" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="169" y="101" font-size="13" font-weight="700" fill="#dc2626">A</text>
+  <text x="312" y="114" font-size="12.5" font-weight="600" fill="#0f172a">彈性圓管 A</text>
+  <text x="312" y="131" font-size="12" fill="#334155">（勁度 kA）</text>
+  <!-- Linear Spring k inside cylinder A from y=68 (cap) to y=170 (base plate) -->
+  <path d="M 250 68 L 250 78 L 238 84 L 262 92 L 238 100 L 262 108 L 238 116 L 262 124 L 238 132 L 262 140 L 238 148 L 262 156 L 250 162 L 250 170" fill="none" stroke="#0284c7" stroke-width="2"/>
+  <text x="266" y="88" font-size="14" font-style="italic" font-weight="700" fill="#0284c7">k</text>
+  <!-- Rigid Base Plate -->
+  <rect x="195" y="170" width="110" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="174" y="181" font-size="13" font-weight="700" fill="#dc2626">B</text>
+  <text x="312" y="180" font-size="12.5" font-weight="600" fill="#0f172a">基板（剛性）</text>
+  <!-- Elastic Cylinder B (two walls: x=204..220 and x=280..296, y=182..252) -->
+  <rect x="204" y="182" width="16" height="70" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="280" y="182" width="16" height="70" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="312" y="218" font-size="12.5" font-weight="600" fill="#0f172a">彈性圓管 B</text>
+  <text x="312" y="235" font-size="12" fill="#334155">（勁度 kB）</text>
+  <!-- Fixed ground -->
+  <rect x="180" y="252" width="140" height="10" fill="#64748b"/>
+  <line x1="175" y1="252" x2="325" y2="252" stroke="#0f172a" stroke-width="2"/>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：彈性圓管 A、B（剛性基板連接）與線彈簧 k 含初始間隙 Δ 之軸壓系統</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>看穿結構的「上下串聯、上層並聯」力學本質</strong>：</li></ol>
+<ul><li><strong>下層（圓管 $B$）與整個上層（彈簧 $k$ ＋ 圓管 $A$）為「串聯」</strong>：由剛性基板的垂直力平衡可知，不論上層如何分配內力，傳遞給圓管 $B$ 的總壓力<strong>恆等於 $P$</strong>！因此不必等上層算完，馬上可得 $\delta_B = \dfrac{P}{k_B}$。</li><li><strong>上層（彈簧 $k$ 與圓管 $A$）為「含初始間隙 $\Delta$ 之並聯」</strong>：間隙密合後，蓋板相對於基板的壓縮量等於 $\Delta + \delta_A$，此即線彈簧 $k$ 的總壓縮量 $\delta_k = \Delta + \delta_A$。</li></ul>
+<ol start="2"><li><strong>特別看清「$A$ 點」的位置（絕不是蓋板！）</strong>：</li></ol>
+<ul><li>依原圖標示，<strong>$A$ 點位於彈性圓管 $A$ 頂端</strong>（初始位於蓋板下方 $\Delta$ 處）。因此當基板向下移動 $D_B = \delta_B$、且圓管 $A$ 本身再壓縮 $\delta_A$ 時，$A$ 點總向下位移為 <strong>$D_A = \delta_B + \delta_A$</strong>（而剛性蓋板之向下位移則為 $D_{\text{蓋}} = D_A + \Delta$）。</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

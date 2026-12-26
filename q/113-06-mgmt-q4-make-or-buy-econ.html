@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 營建管理 Q4】工程經濟學自製與外包決策評估（MARR=15%、10 年期等額年成本 EUAC 與現值法 PW）｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師營建管理第四題完整詳解：針對 MARR=15%、年限 10 年之自製 vs 外包評估，逐項計算三部門年度間接成本 525,000 元、直材 380,000 元、直工 420,000 元（年營運總額 1,325,000 元）與設備資本回收成本 CR = 595,294 元/年，求得自製等額年成本 EUAC = 1,920,294 元/年，遠低於委外 3,500,000 元/年（年省 1,579,706 元、10 年現值省 7,928,181 元），故應選擇「自製」，並補充產能與風險評估說明。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 營建管理
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">營建管理</span><span class="tag tag-code">規範｜工程經濟學</span><span class="tag tag-code">規範｜自製或外包決策</span><span class="tag tag-code">規範｜等額年成本EUAC</span><span class="tag tag-code">規範｜資本回收成本CR</span><span class="tag tag-code">規範｜最低吸引投資報酬率MARR</span><span class="tag tag-policy">時事｜營建設備採購與委外決策</span><span class="tag tag-policy">時事｜敏感度與風險管理</span></div>
+      <h1>【113 營建管理 Q4】工程經濟學自製與外包決策評估（MARR=15%、10 年期等額年成本 EUAC 與現值法 PW）</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：營建管理 ｜ 難度：★☆☆☆☆（必拿滿分經典工程經濟計算題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>四、某公司過去以每年 $3{,}500{,}000$ 元之成本委外製造瞬熱飲水機，於今年將考慮自行生產，且該公司廠內之三個生產部門皆已完成評估，所有部門的成本包含年度間接成本與工時，其直接材料成本和直接人工成本之估計值如下表所示，表中的分攤時數欄代表生產所需之年度工時。設備的外購尚需考量第一筆成本 $3{,}000{,}000$ 元，殘值 $50{,}000$ 元，年限 $10$ 年，請試以市場每年最低吸引投資報酬率（Minimum Attractive Rate of Return, MARR）為 $15\%$ 進行自製或外包的抉擇評估，並加以解釋說明。（25 分）</p>
+<table><thead><tr><th>部門</th><th>間接成本：分攤基礎（工時）</th><th>間接成本：每小時成本率</th><th>間接成本：分攤時數</th><th>直接材料成本</th><th>直接人工成本</th></tr></thead><tbody><tr><td>A</td><td>機器</td><td>$\$20$</td><td>$10{,}000$</td><td>$\$50{,}000$</td><td>$\$100{,}000$</td></tr><tr><td>B</td><td>人工</td><td>$\$5$</td><td>$25{,}000$</td><td>$\$75{,}000$</td><td>$\$100{,}000$</td></tr><tr><td>C</td><td>人工</td><td>$\$10$</td><td>$20{,}000$</td><td>$\$255{,}000$</td><td>$\$220{,}000$</td></tr><tr><td><strong>合計</strong></td><td>—</td><td>—</td><td>—</td><td><strong>$\$380{,}000$</strong></td><td><strong>$\$420{,}000$</strong></td></tr></tbody></table>
+<p><strong>附錄因子公式表：</strong></p>
+<table><thead><tr><th>因子符號</th><th>公式</th><th>因子名稱</th></tr></thead><tbody><tr><td>$F/P$</td><td>$(1+i)^n$</td><td>一次支付複利因子</td></tr><tr><td>$P/F$</td><td>$\left[\dfrac{1}{(1+i)^n}\right]$</td><td>一次支付現值因子</td></tr><tr><td>$P/A$</td><td>$\left[\dfrac{(1+i)^n - 1}{i(1+i)^n}\right]$</td><td>等額現值因子</td></tr><tr><td>$A/P$</td><td>$\left[\dfrac{i(1+i)^n}{(1+i)^n - 1}\right]$</td><td>資本回收因子</td></tr><tr><td>$F/A$</td><td>$\left[\dfrac{(1+i)^n - 1}{i}\right]$</td><td>等額多次複利因子</td></tr><tr><td>$A/F$</td><td>$\left[\dfrac{i}{(1+i)^n - 1}\right]$</td><td>沉入資金付款因子</td></tr></tbody></table>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>採用「等額年成本法（EUAC / AW）」最直覺（直接與委外每年 350 萬元並列比較！）</strong>：</li></ol>
+<ul><li><strong>方案一（維持外包）</strong>：等額年成本 $EUAC_{\text{外包}} = \mathbf{3{,}500{,}000\text{ 元/年}}$。</li><li><strong>方案二（改採自製）</strong>：年總成本由「<strong>設備資本回收年成本 $CR$</strong>」加上「<strong>年度經常性生產成本（三部門間接成本 ＋ 直接材料 ＋ 直接人工）</strong>」構成：</li></ul>
+<div class="math-block">$$EUAC_{\text{自製}} = \left[P(A/P,\,15\%,\,10) - S(A/F,\,15\%,\,10)\right] + C_{\text{間接}} + C_{\text{直材}} + C_{\text{直工}}$$</div>
+<ol start="2"><li><strong>數值驗算結果懸殊且明確</strong>：</li></ol>
+<ul><li>自製總年成本僅 <strong>$1{,}920{,}294\text{ 元/年}$</strong>（其中設備年化資本回收 $595{,}294$ 元 ＋ 年生產營運 $1{,}325{,}000$ 元），每年可淨省 <strong>$1{,}579{,}706\text{ 元}$</strong>（換算 10 年現值淨省高達 <strong>$7{,}928{,}181\text{ 元}$</strong>）！</li><li>最後依題幹「<strong>並加以解釋說明</strong>」補齊財務意涵（報酬率遠超 MARR 15%、投資回收快）與實務管理風險（產能、品質、需求變動與間接費用沉沒性探討），輕鬆拿滿 25 分！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

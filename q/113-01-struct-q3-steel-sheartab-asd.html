@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 結構設計 Q3】A572 Gr.50 剪力連接板 ASD 強度（降伏/斷裂/塊狀剪力）與使用性考量｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師結構設計第三題完整詳解：針對 10mm 厚 A572 Gr.50 單板剪力接頭（4-M20 螺栓），依 ASD 逐項計算剪力降伏（441.6 kN）、剪力斷裂（302.4 kN，控制！）與塊狀剪力撕裂（350.1 kN），並完整比對 AISC 360-22（dh+2=24mm）與台灣舊慣例（d+3=23mm）差異，再系統條列鋼構材使用性六大考量事項。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 結構設計（包括鋼筋混凝土設計與鋼結構設計）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">結構設計</span><span class="tag tag-code">規範｜鋼結構ASD規範</span><span class="tag tag-code">規範｜AISC360-22</span><span class="tag tag-code">規範｜剪力降伏與斷裂</span><span class="tag tag-code">規範｜塊狀剪力撕裂</span><span class="tag tag-code">規範｜鋼構材使用性</span><span class="tag tag-policy">時事｜建築鋼結構接頭安全</span><span class="tag tag-policy">時事｜梁柱剪力接合實務</span></div>
+      <h1>【113 結構設計 Q3】A572 Gr.50 剪力連接板 ASD 強度（降伏/斷裂/塊狀剪力）與使用性考量</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：結構設計（包括鋼筋混凝土設計與鋼結構設計） ｜ 難度：★★★☆☆（經典實務接頭計算＋申論題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如圖所示有一塊厚度 $10\text{ mm}$ 之 A572 Gr. 50 鋼板（降伏強度與抗拉強度的標稱值分別為 $345\text{ MPa}$ 與 $450\text{ MPa}$），先銲接於 A992 材質 $\text{W14}\times 90$ 型鋼柱再與直徑 $20\text{ mm}$ 螺栓一起使用以連接 A992 材質 $\text{W16}\times 50$ 型鋼梁。針對上述鋼板考慮剪力降伏，剪力斷裂與塊狀剪力撕裂，試依 ASD 決定其設計剪力強度。另外，針對鋼構材使用性除撓度與振動，試列舉設計考慮之其它事項。（25 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="113年結構設計Q3考題原圖：單板剪力接頭與4顆螺栓配置詳圖">
+  <rect x="0" y="0" width="560" height="280" fill="#ffffff"/>
+  <!-- Column W14x90 on left -->
+  <rect x="110" y="18" width="48" height="224" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="120" y1="18" x2="120" y2="242" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="148" y1="18" x2="148" y2="242" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- Beam W16x50 on right -->
+  <line x1="170" y1="34" x2="420" y2="34" stroke="#0f172a" stroke-width="2"/>
+  <line x1="170" y1="44" x2="420" y2="44" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="170" y1="216" x2="420" y2="216" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="170" y1="226" x2="420" y2="226" stroke="#0f172a" stroke-width="2"/>
+  <line x1="170" y1="34" x2="170" y2="226" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Shear tab plate (130mm wide = 80+50, 320mm tall = 40+80+80+80+40) -->
+  <!-- Scale: 1mm = 0.5px vertically => 320mm = 160px (y=50 to y=210); horizontally 80mm=48px, 50mm=30px -->
+  <rect x="158" y="50" width="78" height="160" fill="#e0f2fe" fill-opacity="0.55" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- 4 bolts at x = 158+48 = 206; y = 70, 110, 150, 190 -->
+  <circle cx="206" cy="70" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="206" cy="110" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="206" cy="150" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="206" cy="190" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Vertical dimension lines on right of plate -->
+  <line x1="258" y1="50" x2="258" y2="210" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="236" y1="50" x2="266" y2="50" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="214" y1="70" x2="266" y2="70" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="214" y1="110" x2="266" y2="110" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="214" y1="150" x2="266" y2="150" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="214" y1="190" x2="266" y2="190" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="236" y1="210" x2="266" y2="210" stroke="#64748b" stroke-width="0.9"/>
+  <text x="272" y="64" font-size="12" font-weight="600" fill="#0f172a">40</text>
+  <text x="272" y="94" font-size="12" font-weight="600" fill="#0f172a">80</text>
+  <text x="272" y="134" font-size="12" font-weight="600" fill="#0f172a">80</text>
+  <text x="272" y="174" font-size="12" font-weight="600" fill="#0f172a">80</text>
+  <text x="272" y="204" font-size="12" font-weight="600" fill="#0f172a">40</text>
+  <!-- Horizontal dimension lines on bottom -->
+  <line x1="158" y1="252" x2="236" y2="252" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="158" y1="214" x2="158" y2="258" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="206" y1="198" x2="206" y2="258" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="236" y1="214" x2="236" y2="258" stroke="#64748b" stroke-width="0.9"/>
+  <text x="174" y="268" font-size="12" font-weight="600" fill="#0f172a">80</text>
+  <text x="214" y="268" font-size="12" font-weight="600" fill="#0f172a">50</text>
+  <!-- Block shear dashed path highlight -->
+  <path d="M 206 50 L 206 190 L 236 190" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="325" y="92" font-size="12" fill="#0f172a">A572 Gr.50 鋼板 t = 10 mm</text>
+  <text x="325" y="112" font-size="12" fill="#0f172a">4 - M20 螺栓（單排）</text>
+  <text x="325" y="132" font-size="12" fill="#dc2626">紅虛線：塊狀剪力撕裂路徑</text>
+  <text x="325" y="152" font-size="11.5" fill="#475569">（長度單位：mm）</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：W14×90 柱－W16×50 梁單板剪力接頭尺寸圖（單位：mm）與塊狀剪力路徑示意</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>辨識三種鋼板剪力破壞模式與對應 ASD 安全係數 $\Omega$（AISC 360-16/22 Ch. J4）</strong>：</li></ol>
+<ul><li>剪力降伏（Shear Yielding）：$R_n = 0.60 F_y A_{gv}$，$\Omega = 1.50$（亦即容許應力 $0.40 F_y$）。</li><li>剪力斷裂（Shear Rupture）：$R_n = 0.60 F_u A_{nv}$，$\Omega = 2.00$（亦即容許應力 $0.30 F_u$）。</li><li>塊狀剪力撕裂（Block Shear Rupture）：$R_n = 0.60 F_u A_{nv} + U_{bs} F_u A_{nt} \le 0.60 F_y A_{gv} + U_{bs} F_u A_{nt}$，$\Omega = 2.00$（單排螺栓拉應力均勻，$U_{bs} = 1.0$）。</li></ul>
+<ol start="2"><li><strong>關鍵細節：公制 M20 螺栓之淨斷面有效孔徑 $d_{h,\text{eff}}$</strong>：</li></ol>
+<ul><li>依現行 AISC 360-16/22（Table J3.3M + §B4.3b），M20 標準孔為 $22\text{ mm}$，計算斷裂淨面積須再加 $2\text{ mm}$（損傷裕度）$\Rightarrow d_{h,\text{eff}} = 24\text{ mm}$；本詳解亦同步列出台灣舊慣例 $d + 3 = 23\text{ mm}$ 之數值，兩種版本皆由<strong>剪力斷裂控制</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

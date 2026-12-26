@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【113 工程測量 Q3】水準測量觀測閉合差計算、檢定標準公式與各參數意義｜113年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="113 年土木技師工程測量第三題完整詳解：完整區分閉合、附合與往返水準三種路線之閉合差計算公式（含前後視讀數檢核式），推導容許閉合差與距離平方根 √K（或測站數 √n）成正比之偶然誤差傳播原理，並系統表列內政部一、二、三等及普通工程水準測量之精確容許閉合差標準與各參數定義。">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 113 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 113 年 土木技師 / 工程測量（包括平面測量與施工測量）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">113 年 土木技師</span><span class="tag tag-subject">工程測量</span><span class="tag tag-code">規範｜水準測量閉合差</span><span class="tag tag-code">規範｜附合與閉合水準</span><span class="tag tag-code">規範｜容許閉合差檢定</span><span class="tag tag-code">規範｜內政部水準測量規範</span><span class="tag tag-code">規範｜偶然誤差傳播</span><span class="tag tag-policy">時事｜國土高程基準TWVD2001</span><span class="tag tag-policy">時事｜公共工程沉陷監測品管</span></div>
+      <h1>【113 工程測量 Q3】水準測量觀測閉合差計算、檢定標準公式與各參數意義</h1>
+      <div class="article-meta">
+        考別：113 年 土木技師 ｜ 科目：工程測量（包括平面測量與施工測量） ｜ 難度：★★☆☆☆（經典測量基礎必拿滿分題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、在水準測量中，應如何計算觀測閉合差？閉合差之標準如何檢定？請列出相關計算式，並說明算式中各參數之意義。（25 分）</p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與得分架構（免費試閱）</h3>
+<ol><li><strong>完整涵蓋三種水準路線的閉合差計算（缺一不可！）</strong>：</li></ol>
+<ul><li><strong>閉合水準路線（Closed Loop）</strong>：$W = \sum \Delta h_i = \sum BS - \sum FS$（理論值應為 $0$）。</li><li><strong>附合水準路線（Connecting / Link Line，由 $BM_A$ 至 $BM_B$）</strong>：$W = (H_A + \sum \Delta h_i) - H_B = \sum \Delta h_i - (H_B - H_A)$。</li><li><strong>往返水準觀測（Double-Run，單測段往測＋返測）</strong>：$W_{\text{往返}} = \Delta h_{\text{往}} + \Delta h_{\text{返}}$（或往返高差不符值 $d = \Delta h_{\text{往}} - (-\Delta h_{\text{返}})$）。</li></ul>
+<ol start="2"><li><strong>從「誤差傳播定律」推導出檢定公式 $W_{\text{容}} = \pm c\sqrt{K}$ 與 $\pm c_n\sqrt{n}$，並附上內政部各等級規範數值表</strong>：</li></ol>
+<ul><li>清楚定義 $W, \sum BS, \sum FS, H_A, H_B, c, K, n$ 各參數意義與單位（<strong>$W$ 為 $\text{mm}$、$K$ 為 $\text{km}$</strong>），加上「超限重測與合格後平差改正（按距離或站數成正比反號分配）」流程，保證滿分！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《113年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>
