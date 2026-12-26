@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【112 結構分析 Q2】A36 實心圓鋼棒桁架受壓構件尤拉挫屈與降伏檢核：求最大容許外力 P｜112年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="112 年土木技師結構分析第二題完整詳解：先以節點法求得所有桿件軸力（AC = +√2 P、CD = +2P 受拉；AB = -P、BC = -√2 P 受壓），再對兩根受壓桿分別計算兩端銷接之尤拉臨界挫屈載重（AB 桿 L=2 m 得 Pcr = 65.11 kN，σcr = 51.8 MPa &lt; 250 MPa 屬彈性挫屈；BC 桿 L=√2 m 得 Pcr = 130.23 kN → P_max = 92.08 kN），確認由 AB 桿控制最大外力 Pmax = 65.11 kN！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 112 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 112 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">112 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜尤拉挫屈公式</span><span class="tag tag-code">規範｜桁架節點法</span><span class="tag tag-code">規範｜彈性與非彈性挫屈檢核</span><span class="tag tag-code">規範｜實心圓棒慣性矩</span><span class="tag tag-policy">時事｜細長壓桿失穩防範</span><span class="tag tag-policy">時事｜臨時支撐與桁架挫屈安全</span></div>
+      <h1>【112 結構分析 Q2】A36 實心圓鋼棒桁架受壓構件尤拉挫屈與降伏檢核：求最大容許外力 P</h1>
+      <div class="article-meta">
+        考別：112 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★☆☆☆（經典材料力學挫屈必拿分計算題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>二、如圖(二)的桁架係由 A-36 鋼棒所製，每一棒材皆為直徑 $40\text{ mm}$ 的圓形截面實心圓鋼棒。試求不會產生構件挫曲所能施加的最大外力 $P$ 為何？構件兩端皆為銷接。$E = 210\text{ [GPa]}$，$\sigma_Y = 250\text{ [MPa]}$。（20 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 480 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="112年結構分析Q2考題原圖：A-36實心圓鋼棒桁架受外力P之挫屈分析">
+  <rect x="0" y="0" width="480" height="235" fill="#ffffff"/>
+  <!-- Coordinates: A=(100,175), B=(340,175), C=(220,55), D=(340,55) => 1m = 120px -->
+  <!-- Wall at right of D and floor below B -->
+  <rect x="358" y="30" width="12" height="48" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+  <rect x="318" y="191" width="48" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+  <!-- Truss Members -->
+  <line x1="100" y1="175" x2="340" y2="175" stroke="#dc2626" stroke-width="4.5"/>
+  <line x1="100" y1="175" x2="220" y2="55" stroke="#0f172a" stroke-width="4"/>
+  <line x1="220" y1="55" x2="340" y2="175" stroke="#0284c7" stroke-width="4.5"/>
+  <line x1="220" y1="55" x2="340" y2="55" stroke="#0f172a" stroke-width="4"/>
+  <!-- Pin Supports at D (wall) and B (floor) -->
+  <polygon points="340,55 358,45 358,65" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="340,175 330,191 350,191" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Pinned joints -->
+  <circle cx="100" cy="175" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="220" cy="55" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="340" cy="55" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="340" cy="175" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- External Load P at A -->
+  <line x1="100" y1="181" x2="100" y2="218" stroke="#dc2626" stroke-width="2.5"/>
+  <polygon points="100,226 94,214 106,214" fill="#dc2626"/>
+  <text x="80" y="220" font-size="14" font-style="italic" font-weight="700" fill="#dc2626">P</text>
+  <!-- Labels -->
+  <text x="80" y="179" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+  <text x="200" y="54" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">C</text>
+  <text x="336" y="42" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">D</text>
+  <text x="355" y="182" font-size="14" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+  <!-- Member force hints -->
+  <text x="195" y="166" font-size="11" font-weight="700" fill="#dc2626">AB (壓 -P，L=2m 控制!)</text>
+  <text x="275" y="110" font-size="11" font-weight="700" fill="#0284c7">BC (壓 -√2P)</text>
+  <!-- Dimensions -->
+  <text x="268" y="34" font-size="12" font-weight="600" fill="#0f172a">1 m</text>
+  <text x="382" y="118" font-size="12" font-weight="600" fill="#0f172a">1 m</text>
+  <text x="150" y="210" font-size="12" font-weight="600" fill="#0f172a">1 m</text>
+  <text x="270" y="210" font-size="12" font-weight="600" fill="#0f172a">1 m</text>
+  <text x="220" y="228" font-size="11.5" font-weight="700" fill="#334155">圖(二)</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：兩端銷接 A-36 實心圓棒桁架（d = 40 mm，E = 210 GPa，σY = 250 MPa）</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>第一步：先用節點法找齊全部「受壓桿件」（只有受壓桿才會挫屈！）</strong>：</li></ol>
+<ul><li>節點 $A$：$F_{AC} = +\sqrt{2}\,P$（拉）、<strong>$F_{AB} = -P$（壓，$L_{AB} = 2.0\text{ m}$）</strong>。</li><li>節點 $C$：<strong>$F_{BC} = -\sqrt{2}\,P$（壓，$L_{BC} = \sqrt{2}\text{ m}$）</strong>、$F_{CD} = +2P$（拉）。</li></ul>
+<ol start="2"><li><strong>第二步：別只看誰壓力大！必須同時比對 $P_{cr} = \dfrac{\pi^2 E I}{L^2}$ 與軸力比，並驗證彈性挫屈條件（$\sigma_{cr} \le \sigma_Y$）</strong>：</li></ol>
+<ul><li>雖然 $BC$ 桿承受的壓力（$\sqrt{2}\,P$）比 $AB$ 桿（$P$）大 $1.414$ 倍，但因為 $AB$ 桿長度（$2\text{ m}$）比 $BC$ 桿（$\sqrt{2}\text{ m}$）長 $\sqrt{2}$ 倍，挫屈載重與 $L^2$ 成反比（$P_{cr,AB}$ 只有 $P_{cr,BC}$ 的<strong>一半</strong>！）——故最後反而是 <strong>$AB$ 桿先挫屈</strong>，控制最大外力 <strong>$P_{\max} = \mathbf{65.11\text{ kN}}$</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《112年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

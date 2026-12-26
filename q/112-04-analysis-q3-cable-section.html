@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【112 結構分析 Q3】柔性纜繩受集中載重：限定「切過 BC 斷面法」求垂度 y=5.75 m 與纜繩 BC 拉力｜112年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="112 年土木技師結構分析第三題（配分高達 30 分！）完整詳解：嚴格遵守題目指定「切過 BC 之斷面法」，先由整體平衡求得垂直支承反力 Ay=23/7 kN、Dy=54/7 kN，再分別取左自由體（對 B 取矩）與右自由體（對 C 取矩）建立 H·y = 46/7 與 H(y+1) = 54/7，兩行精準解出 H = 8/7 kN、距離 y = 5.75 m，並求得纜繩 BC 拉力 TBC = (2/7)√17 = 1.178 kN！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 112 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 112 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">112 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜柔性纜繩靜力分析</span><span class="tag tag-code">規範｜斷面法指定解法</span><span class="tag tag-code">規範｜水平拉力常數H</span><span class="tag tag-code">規範｜垂度幾何計算</span><span class="tag tag-policy">時事｜吊橋與人行懸索橋主纜設計</span><span class="tag tag-policy">時事｜臨時施工纜索吊運分析</span></div>
+      <h1>【112 結構分析 Q3】柔性纜繩受集中載重：限定「切過 BC 斷面法」求垂度 y=5.75 m 與纜繩 BC 拉力</h1>
+      <div class="article-meta">
+        考別：112 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★★☆☆☆（30 分必拿滿分指定解法題！） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、如圖(三)所示，纜繩承受載重，若 $P = 3\text{ kN}$，試求 (一) 距離 $y$；(二) 纜繩 $BC$ 的拉力。假設纜繩是完全柔性而且不會伸長的，忽略纜繩本身的重量。（限定使用切過 $BC$ 的斷面法，使用其他方法，不計分數）。（30 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="112年結構分析Q3考題原圖：柔性纜繩ABCD受P=3kN與8kN載重示意圖">
+  <rect x="0" y="0" width="460" height="250" fill="#ffffff"/>
+  <!-- Supports A(120,46) and D(365,46) -> 7m total = 245px => 35px/m -->
+  <!-- B at x=2m => 120+70=190, y_vis=155; C at x=6m => 120+210=330, y_vis=185 -->
+  <!-- Ceiling blocks at A and D -->
+  <rect x="96" y="34" width="48" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+  <rect x="341" y="34" width="48" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+  <polygon points="120,44 113,54 127,54" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.3"/>
+  <polygon points="365,44 358,54 372,54" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.3"/>
+  <!-- Cable segments -->
+  <line x1="120" y1="54" x2="190" y2="155" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="190" y1="155" x2="330" y2="185" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="330" y1="185" x2="365" y2="54" stroke="#0f172a" stroke-width="2.5"/>
+  <!-- Section Cut dashed red line through BC -->
+  <line x1="258" y1="138" x2="258" y2="205" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="234" y="132" font-size="11" font-weight="700" fill="#dc2626">斷面切線</text>
+  <!-- Points -->
+  <circle cx="120" cy="54" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="365" cy="54" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="190" cy="155" r="3.5" fill="#0f172a"/>
+  <circle cx="330" cy="185" r="3.5" fill="#0f172a"/>
+  <!-- Loads -->
+  <line x1="190" y1="158" x2="190" y2="198" stroke="#dc2626" stroke-width="2.2"/>
+  <polygon points="190,206 185,195 195,195" fill="#dc2626"/>
+  <text x="198" y="198" font-size="12.5" font-weight="700" fill="#dc2626">P = 3 kN</text>
+  <line x1="330" y1="188" x2="330" y2="225" stroke="#dc2626" stroke-width="2.2"/>
+  <polygon points="330,233 325,222 335,222" fill="#dc2626"/>
+  <text x="338" y="226" font-size="12.5" font-weight="700" fill="#dc2626">8 kN</text>
+  <!-- Node labels -->
+  <text x="130" y="65" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+  <text x="174" y="166" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+  <text x="336" y="192" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">C</text>
+  <text x="372" y="66" font-size="13" font-style="italic" font-weight="700" fill="#0f172a">D</text>
+  <!-- Top horizontal dimensions: 2m, 4m, 1m -->
+  <line x1="120" y1="20" x2="365" y2="20" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="120" y1="15" x2="120" y2="34" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="190" y1="15" x2="190" y2="150" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="330" y1="15" x2="330" y2="180" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="365" y1="15" x2="365" y2="34" stroke="#64748b" stroke-width="0.9"/>
+  <text x="147" y="15" font-size="11.5" font-weight="600" fill="#0f172a">2 m</text>
+  <text x="252" y="15" font-size="11.5" font-weight="600" fill="#0f172a">4 m</text>
+  <text x="339" y="15" font-size="11.5" font-weight="600" fill="#0f172a">1 m</text>
+  <!-- Left vertical dimension y -->
+  <line x1="82" y1="54" x2="82" y2="155" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="76" y1="54" x2="112" y2="54" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="76" y1="155" x2="184" y2="155" stroke="#64748b" stroke-width="0.9"/>
+  <text x="67" y="109" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">y</text>
+  <!-- Right vertical dimension 1 m between B and C -->
+  <line x1="395" y1="155" x2="395" y2="185" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="340" y1="155" x2="402" y2="155" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="340" y1="185" x2="402" y2="185" stroke="#64748b" stroke-width="0.9"/>
+  <text x="405" y="174" font-size="12" font-weight="600" fill="#0f172a">1 m</text>
+  <text x="225" y="244" font-size="11.5" font-weight="700" fill="#334155">圖(三)</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：柔性纜繩 ABCD 幾何尺寸、載重與切過 BC 斷面線示意</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>緊守指定解法「切過 $BC$ 的斷面法」（沒切過 $BC$ 會零分！）</strong>：</li></ol>
+<ul><li>兩支承 $A$ 與 $D$ <strong>等高</strong>，故對整體結構取 $\sum M_D = 0$ 與 $\sum M_A = 0$，水平反力 $A_x, D_x$ 互相共線不生力矩，立即可解出兩垂直支承反力 $A_y = \dfrac{23}{7}\text{ kN}$、$D_y = \dfrac{54}{7}\text{ kN}$！</li><li>接著<strong>切開纜繩 $BC$</strong>，因全線僅受垂直載重，水平張力分量 $H$ 處處相等（$A_x = D_x = T_{BC,x} = H$）：</li><li>取<strong>左半自由體 $AB$</strong>（切於 $BC$）對 $B$ 點取矩 $\implies H \cdot y = \dfrac{46}{7}$</li><li>取<strong>右半自由體 $CD$</strong>（切於 $BC$）對 $C$ 點取矩 $\implies H \cdot (y + 1) = \dfrac{54}{7}$</li><li>兩式相減秒殺 <strong>$H = \dfrac{8}{7}\text{ kN}$</strong>、<strong>$y = \mathbf{5.75\text{ m}}$</strong>（完美有限小數！），再由 $BC$ 段水平投影 $4\text{ m}$、垂直高差 $1\text{ m}$ 得 <strong>$T_{BC} = \dfrac{2}{7}\sqrt{17} = \mathbf{1.178\text{ kN}}$</strong>！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《112年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

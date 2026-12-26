@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【112 結構分析 Q1】簡支梁受三角形分布載重與集中載重：剪力圖、彎矩圖與最大剪力／最大彎矩值｜112年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="112 年土木技師結構分析第一題完整詳解：針對 6 m 簡支梁（0–3 m 遞增三角形載重 0→6 kN/m ＋ x=4.5 m 處集中力 6 kN），求得對稱支承反力 Ay = By = 7.5 kN，建立分段剪力與彎矩方程式，精確求得零剪力點 x = √7.5 = 2.739 m、最大絕對剪力 |Vmax| = 7.50 kN（於 A 端與 4.5–6 m 段）及最大彎矩 Mmax = 13.69 kN-m，並附完整向量 SFD/BMD 圖！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 112 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 112 年 土木技師 / 結構分析（包括材料力學與結構學）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">112 年 土木技師</span><span class="tag tag-subject">結構分析</span><span class="tag tag-code">規範｜靜定梁剪力圖與彎矩圖</span><span class="tag tag-code">規範｜三角形分布載重積分</span><span class="tag tag-code">規範｜零剪力極值點</span><span class="tag tag-code">規範｜最大彎矩位置</span><span class="tag tag-policy">時事｜基礎結構力學必拿分</span><span class="tag tag-policy">時事｜梁斷面控制點判別</span></div>
+      <h1>【112 結構分析 Q1】簡支梁受三角形分布載重與集中載重：剪力圖、彎矩圖與最大剪力／最大彎矩值</h1>
+      <div class="article-meta">
+        考別：112 年 土木技師 ｜ 科目：結構分析（包括材料力學與結構學） ｜ 難度：★☆☆☆☆（必拿滿分送分經典題！） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、繪製圖(一)梁的剪力圖與彎矩圖，並說明最大剪力值與最大彎矩值。（20 分）</p>
+<div class="exam-figure">
+<svg viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="112年結構分析Q1考題原圖：6m簡支梁受0至6kN/m三角形載重與4.5m處6kN集中力">
+  <rect x="0" y="0" width="540" height="190" fill="#ffffff"/>
+  <!-- Beam from x=70 (0m) to x=460 (6m), scale 65px/m -->
+  <!-- Triangular load from x=70 (0m) to x=265 (3m): height 0 to 56px -->
+  <polygon points="70,104 265,104 265,48" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <line x1="102" y1="95" x2="102" y2="102" stroke="#0284c7" stroke-width="1.1"/>
+  <line x1="135" y1="85" x2="135" y2="102" stroke="#0284c7" stroke-width="1.1"/>
+  <line x1="167" y1="76" x2="167" y2="102" stroke="#0284c7" stroke-width="1.1"/>
+  <line x1="200" y1="67" x2="200" y2="102" stroke="#0284c7" stroke-width="1.1"/>
+  <line x1="232" y1="57" x2="232" y2="102" stroke="#0284c7" stroke-width="1.1"/>
+  <line x1="265" y1="48" x2="265" y2="102" stroke="#0284c7" stroke-width="1.3"/>
+  <text x="235" y="38" font-size="12.5" font-weight="700" fill="#0284c7">6 kN/m</text>
+  <!-- Point load 6 kN at x=4.5m => x = 70 + 4.5*65 = 362.5 -->
+  <line x1="362.5" y1="38" x2="362.5" y2="96" stroke="#dc2626" stroke-width="2.4"/>
+  <polygon points="362.5,104 357,92 368,92" fill="#dc2626"/>
+  <text x="346" y="29" font-size="12.5" font-weight="700" fill="#dc2626">6 kN</text>
+  <!-- Beam body -->
+  <rect x="64" y="104" width="402" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Pin support A at x=70 -->
+  <polygon points="70,116 60,130 80,130" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="54" y1="130" x2="86" y2="130" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="48" y="114" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">A</text>
+  <!-- Roller support B at x=460 -->
+  <circle cx="460" cy="123" r="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="444" y1="130" x2="476" y2="130" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="472" y="114" font-size="13.5" font-style="italic" font-weight="700" fill="#0f172a">B</text>
+  <!-- Dimensions -->
+  <line x1="70" y1="154" x2="460" y2="154" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="70" y1="134" x2="70" y2="160" stroke="#64748b" stroke-width="1"/>
+  <line x1="265" y1="120" x2="265" y2="160" stroke="#64748b" stroke-width="1"/>
+  <line x1="362.5" y1="120" x2="362.5" y2="160" stroke="#64748b" stroke-width="1"/>
+  <line x1="460" y1="134" x2="460" y2="160" stroke="#64748b" stroke-width="1"/>
+  <text x="156" y="170" font-size="12" font-weight="600" fill="#0f172a">3 m</text>
+  <text x="302" y="170" font-size="12" font-weight="600" fill="#0f172a">1.5 m</text>
+  <text x="398" y="170" font-size="12" font-weight="600" fill="#0f172a">1.5 m</text>
+  <text x="248" y="185" font-size="11.5" font-weight="700" fill="#334155">圖(一)</text>
+</svg>
+<div class="exam-figure-caption">▲ 考卷原圖還原：簡支梁 AB（總長 6 m）受三角形分布載重與集中載重</div>
+<p></div></p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>秒求支承反力（巧妙對稱 $A_y = B_y = 7.5\text{ kN}$！）</strong>：</li></ol>
+<ul><li>三角形載重合力 $W_1 = \dfrac{1}{2}(3)(6) = 9\text{ kN}$，作用於距 $A$ 端 $\dfrac{2}{3}(3) = 2\text{ m}$ 處；集中力 $6\text{ kN}$ 位於距 $A$ 端 $4.5\text{ m}$ 處。</li><li>取 $\sum M_A = 0 \implies B_y = \dfrac{9(2) + 6(4.5)}{6} = \dfrac{45}{6} = \mathbf{7.5\text{ kN}}$，$A_y = 15 - 7.5 = \mathbf{7.5\text{ kN}}$！</li></ul>
+<ol start="2"><li><strong>小心最大彎矩位置不在 $x = 3\text{ m}$！</strong>：</li></ol>
+<ul><li>算到 $x = 3\text{ m}$ 時剪力已變為負值（$V(3) = 7.5 - 9 = -1.5\text{ kN}$），代表<strong>零剪力點落在三角形載重區段內（$0 &lt; x &lt; 3\text{ m}$）</strong>：</li></ul>
+<div class="math-block">$$V(x) = 7.5 - x^2 = 0 \implies x_0 = \sqrt{7.5} = \mathbf{2.739\text{ m}} \implies M_{\max} = \mathbf{13.69\text{ kN-m}}$$</div>
+<ul><li>切記寫出二次曲線（剪力圖凹向下）與三次曲線（彎矩圖）之精確端點與極值！</li></ul>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《112年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

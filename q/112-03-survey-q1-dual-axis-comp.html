@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【112 工程測量 Q1】全測站正倒鏡觀測與雙軸補償器對角度測量誤差消除之功效比較｜112年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="112 年土木技師工程測量第一題完整詳解：系統對照全測站「正倒鏡觀測（FL/FR）」與「雙軸補償器（Dual-Axis Compensator）」之物理機制，以誤差對照矩陣清楚辨別五類儀器軸系系統誤差（視準軸誤差 c、橫軸誤差 i、度盤偏心誤差、指標差、直立軸傾斜誤差 v），揭露「正倒鏡無法消除直立軸傾斜誤差、雙軸補償無法消除視準軸／橫軸誤差」的互補黃金法則！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 112 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 112 年 土木技師 / 工程測量（包括平面測量與施工測量）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">112 年 土木技師</span><span class="tag tag-subject">工程測量</span><span class="tag tag-code">規範｜全測站角度測量</span><span class="tag tag-code">規範｜正倒鏡觀測</span><span class="tag tag-code">規範｜雙軸補償器</span><span class="tag tag-code">規範｜視準軸與橫軸誤差</span><span class="tag tag-code">規範｜直立軸傾斜誤差</span><span class="tag tag-policy">時事｜精密工程測量儀器校驗</span><span class="tag tag-policy">時事｜施工放樣系統誤差控管</span></div>
+      <h1>【112 工程測量 Q1】全測站正倒鏡觀測與雙軸補償器對角度測量誤差消除之功效比較</h1>
+      <div class="article-meta">
+        考別：112 年 土木技師 ｜ 科目：工程測量（包括平面測量與施工測量） ｜ 難度：★★☆☆☆（超高頻儀器誤差觀念必考題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>一、針對角度測量，比較全測站（Total station）正倒鏡觀測以及雙軸補償之功效。（20 分）</p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與得分架構（免費試閱）</h3>
+<ol><li><strong>一句話直擊核心考點（正倒鏡與雙軸補償是「互補」而非「互相取代」！）</strong>：</li></ol>
+<ul><li><strong>正倒鏡觀測（Face Left / Face Right）</strong>：能消除儀器內部三軸幾何組裝誤差——<strong>視準軸誤差（$c$）、橫軸（水平軸）誤差（$i$）、水平度盤偏心誤差、豎盤指標差（Index Error）</strong>，但<strong>完全無法消除「直立軸傾斜誤差（整平誤差 $v$）」</strong>！</li><li><strong>雙軸補償器（Dual-Axis Compensator）</strong>：專精於即時偵測並修正儀器<strong>直立軸傾斜誤差</strong>——縱軸（視線方向 $L$）修正天頂距讀數、橫軸（橫軸方向 $T$）依 $\tan\alpha$ 修正水平角讀數，但<strong>無法消除視準軸誤差 $c$、橫軸誤差 $i$ 與指標差</strong>（且傾斜超出補償範圍如 $\pm 3'\sim 6'$ 即失效）！</li></ul>
+<ol start="2"><li><strong>用「五大系統誤差消除對照矩陣 ＋ 數學誤差公式（$c\sec\alpha$、$i\tan\alpha$、$v_T\tan\alpha$）＋ 實務最佳併用建議」作答</strong>，20 分穩拿滿分！</li></ol>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《112年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>

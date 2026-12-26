@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【112 大地工程 Q3】正常壓密黏土 CU 三軸試驗：繪應力應變與水壓曲線、求 Af、繪 TSP/ESP 應力路徑及排水摩擦角 φ'｜112年土木工程技師｜2026新規範校訂版高分詳解</title>
+  <meta name="description" content="112 年土木技師大地工程第三題完整詳解：(一) 繪製 Δσ 與 Δu 對軸向應變 εaxial 關係曲線並精算破壞時 Skempton 孔隙水壓參數 Af = 4.4 / 5.8 = 0.759（典型正常壓密黏土特徵）；(二) 依 MIT 定義計算全部 8 組 (p, q) 與 (p', q) 坐標並繪製總應力路徑 TSP（斜率 +1）與有效應力路徑 ESP（向左偏折）；(三) 由 c'=0 求得排水有效摩擦角 φ' = arcsin(2.9/8.5) = 19.95° ≈ 20.0°！">
+  <link rel="icon" type="image/jpeg" href="../assets/brand-logo.jpg">
+  <link rel="stylesheet" href="../assets/styles-web.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" style="display:inline-flex;align-items:center;gap:8px;"><img src="../assets/brand-logo.jpg" alt="土木防災博士團隊" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">土木技師詳解 <span>PRO</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../index.html">回題庫目錄</a>
+        <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">解鎖 112 年完整 PDF（NT$390）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a> / 112 年 土木技師 / 大地工程學（包括土壤力學、基礎工程與工程地質）
+    </div>
+
+    <article class="article-header">
+      <div class="meta-row"><span class="tag tag-year">112 年 土木技師</span><span class="tag tag-subject">大地工程學</span><span class="tag tag-code">規範｜CU三軸試驗</span><span class="tag tag-code">規範｜超額孔隙水壓參數Af</span><span class="tag tag-code">規範｜總應力路徑TSP</span><span class="tag tag-code">規範｜有效應力路徑ESP</span><span class="tag tag-code">規範｜排水摩擦角φ'</span><span class="tag tag-policy">時事｜軟弱黏土不排水剪力與深開挖分析</span><span class="tag tag-policy">時事｜有效應力設計原則</span></div>
+      <h1>【112 大地工程 Q3】正常壓密黏土 CU 三軸試驗：繪應力應變與水壓曲線、求 Af、繪 TSP/ESP 應力路徑及排水摩擦角 φ'</h1>
+      <div class="article-meta">
+        考別：112 年 土木技師 ｜ 科目：大地工程學（包括土壤力學、基礎工程與工程地質） ｜ 難度：★★★☆☆（經典土力試驗作圖＋計算高分題） ｜ 規範校訂日：2026-12-26
+      </div>
+      <div class="article-author-bar">
+        <span>審訂團隊：<strong>土木防災博士團隊</strong>（由土木防災領域博士專業審訂）</span>
+      </div>
+    </article>
+
+    <section class="module-box mod-question">
+      <div class="module-label">模組 1｜考題原題、附圖與參考公式</div>
+      <p>三、下表為某土壤之三軸試驗結果，試體為飽和正常壓密黏土，室壓（圍壓）維持在 $10\text{ kN/m}^2$，軸差應力逐漸增加至試體破壞。</p>
+<table><thead><tr><th>軸向應變 $\varepsilon_{\text{axial}}$ (%)</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$4$</th><th>$6$</th><th>$8$</th><th>$10$</th><th>$12$</th></tr></thead><tbody><tr><td>軸向應力增量 $\Delta\sigma$ (kPa)</td><td>$0$</td><td>$3.5$</td><td>$4.5$</td><td>$5.2$</td><td>$5.4$</td><td>$5.6$</td><td>$5.7$</td><td>$5.8$（破壞）</td></tr><tr><td>孔隙水壓增量 $\Delta u$ (kPa)</td><td>$0$</td><td>$1.9$</td><td>$2.8$</td><td>$3.5$</td><td>$3.9$</td><td>$4.1$</td><td>$4.3$</td><td>$4.4$</td></tr></tbody></table>
+<p>(一) 試繪 $\Delta\sigma$ 和 $\Delta u$ 對軸向應變 $\varepsilon_{\text{axial}}$ 之關係曲線圖，並計算破壞時超額孔隙水壓參數 $A_f$。（10 分）<br>(二) 繪此試驗之總應力和有效應力之應力路徑（stress path），即 $p, q$ 圖。（10 分）<br>(三) 求此土壤之排水摩擦角為何？（已知 $c' = 0$）（5 分）</p>
+    </section>
+
+    <section class="module-box mod-solution">
+      <div class="module-label">模組 2｜高分步驟詳解（免費試閱破題思路）</div>
+      <h3>破題思路與關鍵檢核（免費試閱）</h3>
+<ol><li><strong>辨識試驗類型與物理行為</strong>：圍壓 $\sigma_3 = 10\text{ kPa}$ 恆定且量測剪動孔隙水壓增量 $\Delta u &gt; 0$（呈剪縮趨勢），屬標準<strong>壓密不排水三軸試驗（CU Triaxial Test）</strong>，且 $A_f = \dfrac{\Delta u_f}{\Delta\sigma_f} = \dfrac{4.4}{5.8} = \mathbf{0.759}$（正落在正常壓密黏土經典區間 $0.5 \sim 1.0$ 內！）。</li><li><strong>MIT $(p, q)$ 應力路徑一眼看穿</strong>：</li></ol>
+<ul><li>採大地工程最標準之 <strong>MIT 定義</strong>：$p = \dfrac{\sigma_1 + \sigma_3}{2} = \sigma_3 + \dfrac{\Delta\sigma}{2}$、$p' = p - \Delta u$、$q = \dfrac{\sigma_1 - \sigma_3}{2} = \dfrac{\Delta\sigma}{2}$。</li><li><strong>總應力路徑（TSP）</strong>：從 $(10, 0)$ 出發、以<strong>斜率 $+1$（$45^\circ$ 直線）</strong>向上右伸展至破壞點 $(12.90,\; 2.90)$。</li><li><strong>有效應力路徑（ESP）</strong>：同一 $q$ 下將 TSP 向左平移 $\Delta u$，因正常壓密黏土產生正超額水壓，ESP 向左彎折至破壞點 <strong>$(8.50,\; 2.90)$</strong>！</li></ul>
+<ol start="3"><li><strong>第 (三) 題直接由破壞點 $(p'_f, q_f) = (8.50,\; 2.90)$ 秒殺排水有效摩擦角 $\phi'$</strong>：</li></ol>
+<div class="math-block">$$\sin\phi' = \tan\alpha' = \frac{q_f}{p'_f} = \frac{2.90}{8.50} = 0.3412 \implies \mathbf{\phi' = 19.95^\circ \approx 20.0^\circ}$$</div>
+    </section>
+
+    <!-- Free Preview Paywall (Paid modules omitted from public web HTML to protect copyright) -->
+    <div id="paywallSection" class="paywall-wrapper">
+      <div class="paywall-blurred" aria-hidden="true">
+        <section class="module-box mod-code">
+          <div class="module-label">模組 3｜新規範改版對照欄（完整 PDF 版收錄）</div>
+          <p>本區收錄舊規範 vs. 最新規範（土木 401-112／113 耐震／114 預鑄／114.12 CNS 3090／2025 活動斷層新制）之逐項對照表格與定量差異分析。</p>
+          <p>完整推導算式、高解析彩色向量圖解、重大政策加分擬答與 116 年變形預測題均收錄於付費完整 PDF 詳解包。</p>
+        </section>
+      </div>
+      <div class="paywall-card">
+        <h3>解鎖《112年土木工程技師》完整高分詳解 ＋ 2026 新規範對照</h3>
+        <p>免費試閱已呈現考題原圖與破題方向。購買完整 PDF 詳解包，即可閱讀不跳步完整推導、程式反驗結果與本題專屬三大高分模組：</p>
+        <ul class="paywall-bullets">
+          <li>✅ <strong>完整計算／申論高分詳解</strong>（含單位檢核、反驗與彩色解析圖表）</li>
+          <li>✅ <strong>【新規範改版對照】</strong>舊規範 vs. 401-112 / 113耐震 / 114預鑄 / 114.12 CNS 3090 / 2025活動斷層新制</li>
+          <li>✅ <strong>【重大時事與政策加分區】</strong>直接套用最新部會指引名稱與閱卷關鍵字</li>
+          <li>✅ <strong>【考場防雷與 116 年變形預測題】</strong>點破常見扣分陷阱，附贈考前增補更新</li>
+        </ul>
+        <div class="hero-cta-row" style="justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://portaly.cc/jiabang" target="_blank" rel="noopener">
+            立即購買完整 PDF（早鳥 NT$390）
+          </a>
+          <a class="btn btn-outline" href="https://chengjiabang-hub.github.io/civil-exam-solutions/downloads/2026-top10-civil-exam-guide.pdf" target="_blank" rel="noopener">
+            免費下載 2026 十大新規範懶人包 PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    土木工程技師歷屆試題｜2026新規範×時事高分詳解 ・ 審訂團隊：土木防災博士團隊 ・ <a href="https://www.facebook.com/profile.php?id=61597627997680" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;text-decoration:none;">Facebook 官方粉專</a><br>
+    試題原題依著作權法第 9 條公文書規定引用；本詳解、重繪圖表、規範對照與時事解析均為原創著作，未經授權請勿轉載。
+  </footer>
+</body>
+</html>
